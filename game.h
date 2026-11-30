@@ -4,6 +4,7 @@
 #include <string>
 #include <windows.h>
 #include <conio.h>
+#include <fstream>
 
 #include "narrative.h"
 #include "loot.h"

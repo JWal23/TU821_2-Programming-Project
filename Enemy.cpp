@@ -20,9 +20,9 @@ int Enemy::turnBasedCombat(Inventory &inventory)
     nar.typingText("Entering Bossfight!\nKill ", 1);
     nar.typingText(getBaddyName(), 1);
     nar.typingText("!\n", 1);
-    nar.typingText("They have ",1);
+    nar.typingText("They have ", 1);
     std::cout << getBaddyHp();
-    nar.typingText(" hp.",1);
+    nar.typingText(" hp.", 1);
 
     GunsNArmour *weapon = inventory.items[0];
     if (weapon == nullptr)
@@ -98,6 +98,7 @@ int Enemy::turnBasedCombat(Inventory &inventory)
             {
                 nar.typingText("\nYour ammo is already full!\n", 1);
                 std::cout << amo << "/" << strtAmo << " ammo" << "\n";
+                nar.cont_clr();
                 continue;
             }
             reload(&amo, strtAmo);
@@ -117,10 +118,44 @@ int Enemy::turnBasedCombat(Inventory &inventory)
 
 void Enemy::baddysGo(int dif)
 {
-    Player player;
-    int damageDoer = rand() %dif;
-    //add dealing damage, add amount of damage to deal, take it away from hp, 
-    //if hp == 0 , return to start screen... 
+    Player *player;
+    Narrative nar;
+    int damageDoer = rand() % 5;               // will give number from 0-4, 0 can be peaceful mode.
+    int damageToDeal = rand() % (dif * 2) + 1; // will scale with difficulty (minimum 1 max 10 damage)
+    //(difficulty 1, means 1 in 5 u take damage, 2, 2 in 5 u take damage and so on until 5/5 (maybe for boss))
+    nar.typingText(getBaddyName(), 1);
+    nar.typingText("'s go!",1);
+    //make animation of some kind
+    switch (dif)
+    {
+    case (1):
+        if (damageDoer == 0)
+            player->setHp(player->getHp() - damageToDeal);
+        break;
+
+    case (2):
+        if (damageDoer <= 1)
+            player->setHp(player->getHp() - damageToDeal);
+        break;
+
+    case (3):
+        if (damageDoer <= 2)
+            player->setHp(player->getHp() - damageToDeal);
+        break;
+
+    case (4):
+        if (damageDoer <= 3)
+            player->setHp(player->getHp() - damageToDeal);
+        break;
+
+    case (5):
+        if (damageDoer <= 4)
+            player->setHp(player->getHp() - damageToDeal);
+        break;
+    }
+    // add dealing damage, add amount of damage to deal, take it away from hp,
+    // if hp == 0 , return to start screen...
+    player->getHp();
 }
 
 Enemy::Enemy(int eHp, std::string name, int difficulty, Inventory &inventory)
@@ -130,6 +165,7 @@ Enemy::Enemy(int eHp, std::string name, int difficulty, Inventory &inventory)
     turnBasedCombat(inventory);
     setDifficulty(difficulty);
 }
+
 void Enemy::reload(int *ammos, int maxAmmos)
 {
     Narrative nar;
@@ -138,4 +174,5 @@ void Enemy::reload(int *ammos, int maxAmmos)
     *ammos = maxAmmos;
     nar.typingText("Has been reloaded to full \n", 1);
     std::cout << *ammos << "/" << maxAmmos << " ammo" << "\n";
+    nar.cont_clr();
 }

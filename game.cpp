@@ -96,7 +96,28 @@ void Game::Draw()
     {
         Inventory inventory;
         Narrative narrate;
-        startAdventure(); // starts the game
+        Player plr;
+        cout << "****PLAY****"<<endl;
+        cout << "(1) Continue Game " << endl;
+        cout << "(2) New Game " << endl;
+        cout << "(3) Exit" << endl;
+        //startAdventure(); // starts the game
+        char picker= _getch();
+        switch(picker)
+        {
+            case '1':
+                plr.loadCharacter();
+                break;
+            case '2':
+                plr.characterCreator();
+                break;
+            case '3':
+                g_isRunning = false;
+                break;
+            default:
+            currentState == Play;
+        }
+    
     }
     else if (currentState == Instructions)
     {
@@ -118,12 +139,13 @@ void Game::Draw()
         // creating inv object, lt object, 
         Inventory inv;
         Loot lt;
+        Player player;
         // calling chest menu with revolver & shotgun 
         lt.chest_menu(0,1,inv);
         system("pause");
         system("cls");
         // creating enemy paul with 3hp
-        Enemy nme(3, "Paul", inv);
+        Enemy nme(30, "Paul", 1, inv);
     }
 }
 
