@@ -13,12 +13,13 @@ class Player
 private:
     Inventory *Inventory;
 
+    string password;
+
     int hp;
     int xtraHp;
 
 public:
     string userName;
-    string password;
     
     Player();
     ~Player();
@@ -31,7 +32,6 @@ public:
     
     void addXtraHp(int xtr) { xtraHp += xtr; }
     
-    void takeDamage(int damage); // may not need this...
     void characterCreator();
     void loadCharacter();
 };

@@ -2,17 +2,20 @@
 
 #include "Player.h"
 #include "narrative.h"
+
+const int MAXGARRAY = 7;
 Inventory::Inventory()
 {
-    allGunsNArmour = new GunsNArmour *[6];                                   // number can change idk how many guns we will need.
-    allGunsNArmour[0] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0); // name, damage, ammo, extrahp.
-    allGunsNArmour[1] = new GunsNArmour("Shotgun", ItemTier::Gun, 10, 2, 0);
+    allGunsNArmour = new GunsNArmour *[MAXGARRAY];                // number can change idk how many guns we will need.
+    allGunsNArmour[0] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0); // name, gun or armour, damage, ammo, extrahp.
+    allGunsNArmour[1] = new GunsNArmour("Shotgun", ItemTier::Gun, 5, 2, 0);
     allGunsNArmour[2] = new GunsNArmour("Platinum Deagle", ItemTier::Gun, 8, 7, 0);
-    allGunsNArmour[3] = new GunsNArmour("Holy Bible", ItemTier::Gun, 100, 100, 3);
+    allGunsNArmour[3] = new GunsNArmour("Holy Bible", ItemTier::Gun, 100, 100, 0);
     allGunsNArmour[4] = new GunsNArmour("AK-47", ItemTier::Gun, 3, 30, 0);
     allGunsNArmour[5] = new GunsNArmour("Leather Jacket", ItemTier::Armour, 0, 0, 2);
-    items[0] = nullptr;
-    items[1] = nullptr;
+    allGunsNArmour[6] = new GunsNArmour("OP Armour", ItemTier::Armour, 0, 0, 10);
+    items[0] = nullptr; // for guns
+    items[1] = nullptr; // for armour
 }
 
 Inventory::~Inventory()
@@ -47,38 +50,47 @@ void Player::characterCreator()
 {
     Narrative nar;
     cout << "****Character Creator****" << endl;
+    fstream writeFile("userInfo.txt", ios::out); // write to file
     cout << "What would you like to name your character? " << endl;
-    fstream writeFile("userInfo.txt",ios::out); // write to file
     cin >> userName;
-    writeFile << userName << endl;
+    writeFile << userName << endl; // saves username followed by newline
     cout << "\nChoose a password for this account." << endl;
     cin >> password;
-    writeFile << password << endl;
+    writeFile << password << endl; // saves password followed by newline
     cout << "\nNew Username and Password saved.";
     nar.cont_clr();
     writeFile.close();
+    cout << userName <<endl;
+    //here goes the starting of the game...
 }
 
 void Player::loadCharacter()
 {
     Narrative nar;
-    fstream readFile("userInfo.txt",ios::in);
-    string information;
-    getline(readFile, information, '\n');
-    cout << information << endl;
-    if(!readFile.is_open())
+    fstream readFile("userInfo.txt", ios::in);
+    string storedUser, storedPass;
+    getline(readFile, storedUser);
+    getline(readFile, storedPass);
+    if (!readFile.is_open())
         cerr << "User File failed to open, please create a new user." << endl;
-    
+
     cout << "****Player Login****" << endl;
     cout << "Enter your username:" << endl;
     cin >> userName;
     cout << "Enter your password:" << endl;
     cin >> password;
-    if(userName+"\n"+password == information)
-    {        
-        cout << "Username and password correct";
+    if (userName == storedUser && password == storedPass)
+    {
+        cout << "Username and password correct\n";
+        //add getting the location and inventory here (make a function)
+        //then add go to them [need doill to finish his part first]
     }
-    cout << userName+"\n"+password;
+    else
+    {
+        cout << "Incorrect username or password\n";
+        system("pause");
+        system("cls");
+        loadCharacter();
+    }
     readFile.close();
-
 }

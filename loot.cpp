@@ -31,8 +31,8 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
 //... syntax: object.chest_meu(0,5,inv);
 
 {
-    int g; // for checking what type of item it is
-    int h; // checking same as above, for second input weapon
+    int g = 0; // for checking what type of item it is
+    int h = 0; // checking same as above, for second input weapon
            // if we add consumables, repeat the if below for
            //  ItemTier::Consumable; eg... else {g = 2} // else {h = 2}
     if (inv.getItem(x)->getTier() == ItemTier::Gun)
@@ -47,7 +47,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
 
     Narrative nar;
 
-    nar.typingText("What gun would you like?\n", 1);
+    nar.typingText("What item would you like?\n", 1);
     nar.typingText("1. ", 1);
     nar.typingText(inv.getItem(x)->getName(), 1);
     std::cout << "\n";
@@ -61,8 +61,8 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
     switch (choice)
     {
     case '1': // taking option x
-        if (check_inventory_empty(x, inv))
-            inv.take(x, 0); // take gun (revolver = 0), for slot 0
+        if (check_inventory_empty(g, inv))
+            inv.take(x, g); 
         else
         {
             nar.typingText("You already have a ", 1);
@@ -74,8 +74,8 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
         break;
 
     case '2': // taking option y
-        if (check_inventory_empty(y, inv))
-            inv.take(y, 0); // take gun (revolver = 0), for slot 0
+        if (check_inventory_empty(h, inv))
+            inv.take(y, h);
         else
         {
         nar.typingText("You already have a", 1);

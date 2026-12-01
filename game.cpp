@@ -83,6 +83,7 @@ void Game::Draw()
     // draws the game,
     //(its just a text based game so it will be mostly cout statements ie from narative.cpp)
     // GAME MENU
+
     if (currentState == MENU)
     {
         cout << "****MAIN MENU****" << endl;
@@ -96,28 +97,28 @@ void Game::Draw()
     {
         Inventory inventory;
         Narrative narrate;
-        Player plr;
-        cout << "****PLAY****"<<endl;
+        cout << "****PLAY****" << endl;
         cout << "(1) Continue Game " << endl;
         cout << "(2) New Game " << endl;
         cout << "(3) Exit" << endl;
-        //startAdventure(); // starts the game
-        char picker= _getch();
-        switch(picker)
+        // startAdventure(); // starts the game
+        char picker = _getch();
+        switch (picker)
         {
-            case '1':
-                plr.loadCharacter();
-                break;
-            case '2':
-                plr.characterCreator();
-                break;
-            case '3':
-                g_isRunning = false;
-                break;
-            default:
+        case '1':
+            plr.loadCharacter();
+            devSkip(plr);
+            break;
+        case '2':
+            plr.characterCreator();
+            devSkip(plr);
+            break;
+        case '3':
+            g_isRunning = false;
+            break;
+        default:
             currentState == Play;
         }
-    
     }
     else if (currentState == Instructions)
     {
@@ -136,16 +137,8 @@ void Game::Draw()
     else if (currentState == DEVSKIPPER)
     {
         // put place to skip to with developer mode here
-        // creating inv object, lt object, 
-        Inventory inv;
-        Loot lt;
-        Player player;
-        // calling chest menu with revolver & shotgun 
-        lt.chest_menu(0,1,inv);
-        system("pause");
-        system("cls");
-        // creating enemy paul with 3hp
-        Enemy nme(30, "Paul", 1, inv);
+        // creating inv object, lt object,
+        devSkip(plr);
     }
 }
 
@@ -178,6 +171,20 @@ void Game::startAdventure()
     // currentPlace = manager.getPlace(4);
     // currentPlace.displayPlace();
     // story.caveDialogue();
+}
+void Game::devSkip(Player& player)
+{
+    Inventory inv;
+    Loot lt;
+    // calling chest menu with revolver & shotgun
+    lt.chest_menu(0, 1, inv);
+    system("pause");
+    system("cls");
+    lt.chest_menu(5, 6, inv);
+    system("pause");
+    system("cls");
+    // creating enemy paul with 3hp
+    Enemy nme(30, "Paul", 1, inv, player);
 }
 
 Game::Game()

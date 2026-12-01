@@ -10,6 +10,7 @@
 #include "loot.h"
 #include "AtkBar.h"
 #include "PlaceManager.h"
+#include "Player.h"
 
 enum GameState
 {
@@ -24,6 +25,13 @@ enum GameState
 class Game
 {
 private:
+    GameState currentState;
+
+    // game objects
+    Narrative story;      // creates a narrative object belonging to game
+    PlaceManager manager; // creates a placemanager object belonging to game
+    Player plr;
+
     bool g_isRunning;
 
     bool Initl();
@@ -31,11 +39,7 @@ private:
     void ProcInpts();
     void Update();
     void Draw();
-    GameState currentState;
-
-    // game objects
-    Narrative story;      // creates a narrative object belonging to game
-    PlaceManager manager; // creates a placemanager object belonging to game
+    void devSkip(Player& player);
 
     // starts the game
     void startAdventure(); // controls the progression through the locations
