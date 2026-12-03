@@ -19,7 +19,7 @@ void Place::displayPlace() // displays name and desc
     cout << PlaceDescription << endl;
 }
 
-string Place::getPlacename() // returns place name
+string Place::getPlaceName() // returns place name
 {
     return PlaceName;
 }

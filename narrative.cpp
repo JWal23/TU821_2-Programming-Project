@@ -111,29 +111,55 @@ void Narrative::outside_house()
     cont_clr();
     typingText("You look to your right and see the sheriff's station.", 5);
     cont_clr();
-    dialogueTwoA();
+   // dialogueTwoA();
 }
 
-void Narrative::cont_clr()
-{
-    cout << "\n\n";
-    system("pause");
-    system("cls");
-}
 
 // added the homesequence here which calls
 // dialogue options related to home
-void Narrative::homeDialougue()
+int Narrative::homeDialogue()
 {
     intro();
     outside_house();
     dialogueOneA();
+    minidialogue();
     // still need to figure out what to do with in between dialogue
+    return minidialogue();
 }
 
 void Narrative::barDialogue()
+// do i need to define the functions globally or can i do it in their own dialogue functions??
 {   
     cout << "bar stuff" << endl;
+    
+
+    typingText("The Bar smells like a mixture cigarettes, gunpowder and cheap alcohol.", 5);
+    cont_clr();
+    typingText("You hear shouting in the back of the bar.", 5);
+    cont_clr();
+    typingText("Path Option: \n", 1);
+    typingText("Would you like to:", 1);
+    typingText("1. Go outside and investigate", 1);
+    typingText("2. Go get a drink at the bar", 1);
+    char key;
+    do
+    {
+        key = _getch();
+        switch (key)
+        {
+        case '1':
+            investigateOutside();
+            break;
+        case '2':
+            goToBar();
+            break;
+        default:
+            cout << key << " is invalid, Please try again.";
+            cont_clr();
+        }
+    } while (key != '1' && key != '2');
+
+
 }
 
 void Narrative::shticksDialogue()
@@ -144,6 +170,8 @@ void Narrative::shticksDialogue()
 void Narrative::churchDialogue()
 {
     cout << "holy spiel" << endl;
+
+
 }
 
 void Narrative::caveDialogue()
@@ -176,10 +204,12 @@ void Narrative::dialogueOneA()
         cont_clr();
         typingText("'I guess I should go check it out' - You\n", 5);
         cont_clr();
+        
+        barDialogue(); // goes to the bar
         break;
     }
 }
-void Narrative::minidialogue()
+int Narrative::minidialogue()
 {
     char choice;
     typingText("DIALOGUE OPTION:\n", 1);
@@ -196,16 +226,27 @@ void Narrative::minidialogue()
         system("pause");
         typingText("'I guess I should go check it out' - You\n", 5);
         cont_clr();
-        break;
+
+        // barDialogue(); // chose to go to the bar.
+        return 1;
+       // break;
     case 'r':
         system("cls");
         typingText("You have chosen to run away\n", 5);
         cont_clr();
-        // Doill or Jack you can maybe add your sequences here
 
         ranAway();
+        
+         // shticksDialogue(); // chose to run away so now he goes to the shticks;
+        return 2;      
+        //break;
+        default:
+        cout << " invalid input: try again.\n";
+        minidialogue();
         break;
+        // return minidialogue();
     }
+    return 0;
 }
 
 void Narrative::dialogueTwoA()
@@ -245,13 +286,63 @@ void Narrative::ranAway()
     cont_clr();
 }
 
-void Narrative::DoillSequence()
+void Narrative::goToBar() // bar function
 {
-    // Doill sequence here
-    //  oisin sucks  - excuse me!
-    cout << "is this working\n";
-    cout << "is it stillworking ";
-    cout << "idk is it";
+     typingText("Welcome!\nWhat can I get for you today?\n", 5);
+        typingText("MENU:\n1.(...scutter bubbly, bubbly scutter...etc)\n", 1);
+        // switch statement
+        typingText("Would you be interested in playing a little game?\nIt high risk but also... high reward...\n",1);
+        typingText("(1) Yeah sure, why not... ", 1);
+        typingText("(2). Sorry I'm not so interested. I'd rather go outside and see what that noise is about.", 1);
+        char key;
+        do
+        {
+            key = _getch();
+            switch (key)
+            {
+            case '1':
+                typingText("That's what I like to hear.",1);
+                gambling(); // gambling sequence called
+                
+                typingText("There is still something going on outside, I guess ill check it out - You\n",1);
+                investigateOutside();
+                break;
+            case '2':
+                investigateOutside();
+                break;
+            default:
+                cout << key << " is invalid, Please try again.";
+                cont_clr();
+            }
+        } while (key != '1' && key != '2');
+
+}
+
+void Narrative::investigateOutside() // bar function
+{
+       // this is where the fight will happen
+        typingText("Outside you see an well known outlaw, Dusty longbottom, causing a ruckus.\n",1);
+        cont_clr();
+        typingText("Yall know im part of the crusty crew of outlaws! You owe big Paul money!! - Dusty\n",1);
+        cont_clr();
+        typingText("You catch the attention of the rustic cowboy you as you enter into the outside area.\nHey your that bounty hunter looking for Paul aint ya? - Dusty",1);
+        cont_clr();
+        // fight sequence:
+
+        // end of fight sequence:
+        typingText("Dusty roles on the ground in pain\n",1);
+        cont_clr();
+        typingText("Fine, I'll tell you what you want!\n Everything your looking for is in that old church at the end of town! I swear!",1);
+        cont_clr();
+        typingText("...- You\n",1);
+
+        // church dialogue??
+        churchDialogue(); // goes to the church (i should be calling the array so theres a descrition attached to the place too)
+}
+
+void Narrative::gambling() // bar function
+{
+    // Oisin, you can add the gambling sequence here and some dialgoue if you feel like it.
 }
 
 void Narrative::typingText(std::string text, int delay)
@@ -263,4 +354,11 @@ void Narrative::typingText(std::string text, int delay)
     }
 
     return;
+}
+
+void Narrative::cont_clr()
+{
+    cout << "\n\n";
+    system("pause");
+    system("cls");
 }

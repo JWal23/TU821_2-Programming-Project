@@ -30,14 +30,21 @@ private:
     void ProcInpts();
     void Update();
     void Draw();
-    GameState currentState;
+    GameState currentState; //DK
 
     // game objects
     Narrative story;      // creates a narrative object belonging to game
-    PlaceManager manager; // creates a placemanager object belonging to game
+    PlaceManager manager; // creates a placemanager object belonging to game // DK
 
     // starts the game
-    void startAdventure(); // controls the progression through the locations
+    // void startAdventure(); // controls the progression through the locations // DK
+
+    // area functions
+    void home();
+    void bar();
+    void shticks();
+    void church();
+    void cave();
 
 public:
     Game();

@@ -10,7 +10,7 @@ using namespace std;
 // look at the name of the .cpp, and find its corresponding .h file,
 // they are in the same folder as the .cpp files
 
-bool Game::Initl()
+bool Game::Initl() // runs the game
 {
     manager.createPlaces(); // creates the 5 places when the game starts
     return true;
@@ -96,7 +96,7 @@ void Game::Draw()
     {
         Inventory inventory;
         Narrative narrate;
-        startAdventure(); // starts the game
+        // startAdventure(); // starts the game
     }
     else if (currentState == Instructions)
     {
@@ -123,40 +123,91 @@ void Game::Draw()
         system("pause");
         system("cls");
         // creating enemy paul with 3hp
-        Enemy nme(3, "Paul", inv);
+       Enemy nme(3, "Paul", inv);
+        //manager.getPlace(0);
     }
 }
 
-void Game::startAdventure()
+// seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes.
+void Game::home()
 {
-    std::cout << "Game Started (placeholder)" << endl;
-    system("pause");
-    system("cls");
-    // // HOME
-    // Place currentPlace = manager.getPlace(0);
-    // currentPlace.displayPlace();
-    // story.homeDialougue();
+    Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
+    currentPlace.displayPlace(); // displays place
+    story.homeDialogue(); //  calls places story
 
-    // // BAR
-    // currentPlace = manager.getPlace(1);
-    // currentPlace.displayPlace();
-    // story.barDialogue();
+    int choice = story.homeDialogue(); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
 
-    // // SHTICKS
-    // currentPlace = manager.getPlace(2);
-    // currentPlace.displayPlace();
-    // story.shticksDialogue();
-
-    // // CHURCH
-    // currentPlace = manager.getPlace(3);
-    // currentPlace.displayPlace();
-    // story.churchDialogue();
-
-    // // CAVE
-    // currentPlace = manager.getPlace(4);
-    // currentPlace.displayPlace();
-    // story.caveDialogue();
+    if(choice == 1)
+    {
+        bar();
+    }
+    else if (choice == 2)
+    {
+        shticks();
+    }
+    
 }
+
+void Game::bar()
+{
+    Place currentPlace = manager.getPlace(1); // retrieves place from array. Since currentPlace already exists we dont need to create it again. we replace its content with the next location
+    currentPlace.displayPlace(); // displays place
+    story.barDialogue(); // calls places story   
+}
+
+void Game::shticks()
+{
+    
+    Place currentPlace = manager.getPlace(2);
+    currentPlace.displayPlace();
+    story.shticksDialogue();
+}
+
+void Game::church()
+{
+    // CHURCH
+    Place currentPlace = manager.getPlace(3);
+    currentPlace.displayPlace();
+    story.churchDialogue();
+}
+
+void Game::cave()
+{
+    Place currentPlace = manager.getPlace(4);
+    currentPlace.displayPlace();
+    story.caveDialogue();
+}
+
+// void Game::startAdventure()
+// {
+//     std::cout << "Game Started (placeholder)" << endl;
+//     system("pause");
+//     system("cls");
+//     // HOME
+//     // Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
+//     // currentPlace.displayPlace(); // displays place
+//     // story.homeDialogue(); //  calls places story
+
+//     // // BAR
+//     // currentPlace = manager.getPlace(1); // retrieves place from array. Since currentPlace already exists we dont need to create it again. we replace its content with the next location
+//     // currentPlace.displayPlace(); // displays place
+//     // story.barDialogue(); // calls places story
+
+//     // // SHTICKS
+//     // currentPlace = manager.getPlace(2);
+//     // currentPlace.displayPlace();
+//     // story.shticksDialogue();
+
+//     // // CHURCH
+//     // currentPlace = manager.getPlace(3);
+//     // currentPlace.displayPlace();
+//     // story.churchDialogue();
+
+//     // // CAVE
+//     // currentPlace = manager.getPlace(4);
+//     // currentPlace.displayPlace();
+//     // story.caveDialogue();
+// }
 
 Game::Game()
     : g_isRunning{true} // initialize game state to running by setting g_isRunning to true
