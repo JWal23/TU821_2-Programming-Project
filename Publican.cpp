@@ -22,6 +22,7 @@ void Publican::pubText()
     nar.typingText("1. Go outside and investigate", 1);
     nar.typingText("2. Go get a drink at the bar", 1);
     char key;
+
     do
     {
         key = _getch();
