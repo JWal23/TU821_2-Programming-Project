@@ -35,7 +35,7 @@ void Inventory::take(int gunTake, int gOrA)
 
 GunsNArmour *Inventory::getItem(int index)
 {
-    return allGunsNArmour[index];
+    return allGunsNArmour[index]; 
 }
 
 Player::Player()
@@ -61,7 +61,6 @@ void Player::characterCreator()
     nar.cont_clr();
     writeFile.close();
     cout << userName <<endl;
-    //here goes the starting of the game...
 }
 
 void Player::loadCharacter()
@@ -93,4 +92,21 @@ void Player::loadCharacter()
         loadCharacter();
     }
     readFile.close();
+}
+
+void Player::saveState(Inventory& inventory)
+{
+    Narrative nar;
+    nar.typingText("Saving inventory and current location for ",1);
+    nar.typingText(getUser(),1);
+    nar.typingText("\nSaving:\n1)",1);
+    nar.typingText(inventory.items[0]->getName(),1);
+    nar.typingText("\n2) ",1);
+    nar.typingText(inventory.items[1]->getName(),1);
+
+    fstream writeTo("userInfo.txt", ios::out);
+    writeTo << inventory.gCtr << endl; 
+    //gCtr wont work!
+    // how to get the index number of the gun??
+    
 }

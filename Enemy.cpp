@@ -48,7 +48,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     // and consumable...
     while (baddyHp > 0)
     {
-        nar.typingText(player.userName, 1);
+        nar.typingText(player.getUser(), 1);
         nar.typingText(" is on ", 1);
         cout << player.getHp();
         nar.typingText(" hp", 1);
@@ -212,7 +212,7 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
     if (damageToDeal > 0)
     {
         cout << "\n";
-        nar.typingText(player.userName, 1);
+        nar.typingText(player.getUser(), 1);
         nar.typingText(" took ", 1);
         cout << damageToDeal;
         nar.typingText(" hp damage from ", 1);

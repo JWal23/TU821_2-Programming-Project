@@ -33,8 +33,8 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
 {
     int g = 0; // for checking what type of item it is
     int h = 0; // checking same as above, for second input weapon
-           // if we add consumables, repeat the if below for
-           //  ItemTier::Consumable; eg... else {g = 2} // else {h = 2}
+               // if we add consumables, repeat the if below for
+               //  ItemTier::Consumable; eg... else {g = 2} // else {h = 2}
     if (inv.getItem(x)->getTier() == ItemTier::Gun)
         g = 0;
     else if (inv.getItem(x)->getTier() == ItemTier::Armour)
@@ -62,27 +62,73 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
     {
     case '1': // taking option x
         if (check_inventory_empty(g, inv))
-            inv.take(x, g); 
+        {
+            inv.take(x, g);
+        }
         else
         {
             nar.typingText("You already have a ", 1);
             nar.typingText(inv.items[g]->getName(), 1);
             nar.typingText(" in your inventory, would you like to swap it for ", 1);
             nar.typingText(inv.getItem(x)->getName(), 1);
-            std::cout << "\n";
+            std::cout << "\n\n1) Yes\n2) No";
+            int pick;
+            do
+            {
+                switch (pick = _getch())
+                {
+                case '1':
+                    nar.typingText("Taking ", 1);
+                    nar.typingText(inv.getItem(y)->getName(), 1);
+                    inv.take(x, g);
+                    break;
+                case '2':
+                    nar.typingText("Keeping your ", 1);
+                    nar.typingText(inv.items[g]->getName(), 1);
+                    break;
+                default:
+                    nar.typingText("Please enter either 1, or 2", 1);
+                    nar.cont_clr();
+                    break;
+                }
+            } while (pick != '1' && pick != '2');
         }
         break;
 
     case '2': // taking option y
         if (check_inventory_empty(h, inv))
+        {
             inv.take(y, h);
+        }
         else
         {
-        nar.typingText("You already have a", 1);
-        nar.typingText(inv.items[h]->getName(), 1);
-        nar.typingText(" in your inventory, would you like to swap it for ", 1);
-        nar.typingText(inv.getItem(y)->getName(), 1);
-        }   
+            nar.typingText("You already have a", 1);
+            nar.typingText(inv.items[h]->getName(), 1);
+            nar.typingText(" in your inventory, would you like to swap it for ", 1);
+            nar.typingText(inv.getItem(y)->getName(), 1);
+            std::cout << "\n\n1) Yes\n2) No";
+            int pick;
+            do
+            {
+                switch (pick = _getch())
+                {
+                case '1':
+                    nar.typingText("Taking ", 1);
+                    nar.typingText(inv.getItem(y)->getName(), 1);
+
+                    inv.take(y, h);
+                    break;
+                case '2':
+                    nar.typingText("Keeping your ", 1);
+                    nar.typingText(inv.items[h]->getName(), 1);
+                    break;
+                default:
+                    nar.typingText("Please enter either 1, or 2", 1);
+                    nar.cont_clr();
+                    break;
+                }
+            } while (pick != '1' && pick != '2');
+        }
         break;
 
     default:
