@@ -12,6 +12,18 @@ Narrative::Narrative() {}
 
 Narrative::~Narrative() {}
 
+
+// added the homesequence here which calls
+// dialogue options related to home
+// HOME DIALOGUE -------------------------------------------------------------------------------------------------------------------------
+int Narrative::homeDialogue()
+{
+    intro();
+    return outside_house();
+    
+}
+
+// HOME FUNCTIONS:
 void Narrative::intro() // intro sequence of the game, this is the first part of the game
 {
     Inventory inv;
@@ -27,8 +39,12 @@ void Narrative::intro() // intro sequence of the game, this is the first part of
     cont_clr();
     typingText("It's scortching hot outside", 5);
     cont_clr();
-    typingText("That was a weird dream", 5);
+    typingText("That was a weird dream...5185, why do i remember those numbers?...", 5);
     // this will lead on to the fact they have gear left on the dresser from previus run
+    cont_clr();
+    typingText("Paul, a dangerous outlaw that you have been tasked by the town to defeat is on the loose.",1);
+    cont_clr();
+    typingText("He is the boss of the crusty crew of outlaws and has a massive bounty on his head",1);
     cont_clr();
 
     /*
@@ -40,12 +56,11 @@ void Narrative::intro() // intro sequence of the game, this is the first part of
 
     do
     {
-        typingText("You stand up and walk over to your storage chest...", 5);
+        typingText("You stand up and walk over to your storage chest...\n", 5);
         cout << endl;
-        typingText("Would you like to open it, or exit through the front door?", 5);
+        typingText("Would you like to open it, or exit through the front door?\n", 5);
         cout << endl;
         typingText("Open (O)", 1);
-        cout << "\n";
         typingText("\nExit(E)\n", 1);
         cout << endl; // First dialogue option
         cin >> choice;
@@ -72,8 +87,9 @@ void Narrative::intro() // intro sequence of the game, this is the first part of
     }
 }
 
-void Narrative::outside_house()
+int Narrative::outside_house()
 {
+    //int rtn = 0;
     char choice;
     typingText("You have exited the house and are now in the desert\n", 5);
     cont_clr();
@@ -84,63 +100,75 @@ void Narrative::outside_house()
     typingText("You hear a gunshot in the distance, you look around and see a small group of people running towards you\n\n", 5);
     typingText("DIALOGUE OPTION:\n", 1);
     typingText("Would you like to ask them what's going on, or run away?\n", 1);
-    typingText("Ask (a)\n Run (r)\n", 1);
+    typingText("Ask (a)\nRun (r)\n", 1);
     // dialogue was changed from this to being done in functions below, its much cleaner i advise you do the same
     cin >> choice;
     choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
     switch (choice)
     {
     case 'a':
         system("cls");
-        dialogueOneA();
-        break;
+        return minidialogue();
     case 'r':
         system("cls");
         typingText("You have chosen to run away\n", 5);
         cont_clr();
         ranAway();
-        return;
+        return 2; ////
+        default:
+        cout << "\nInvalid input\n.";
+        cont_clr();
+        return outside_house();
     }
 
-    typingText("You have entered the town, and see the big red wooden building the cowboy was talking about\n", 5);
-    cont_clr();
-    typingText("You can smell the gunpowder in the air, and see smoke rising from behind the bar.\n", 5);
-    cont_clr();
-    typingText("You can hear the sound of gunfire and shouting coming from inside the bar.\n", 5);
-    cont_clr();
-    typingText("You look to your right and see the sheriff's station.", 5);
-    cont_clr();
-   // dialogueTwoA();
+       
 }
 
-
-// added the homesequence here which calls
-// dialogue options related to home
-int Narrative::homeDialogue()
+int Narrative::minidialogue()
 {
-    intro();
-    outside_house();
-    dialogueOneA();
-    minidialogue();
-    // still need to figure out what to do with in between dialogue
-    return minidialogue();
+    char choice;
+    typingText("'Theres been a shootout in the bar.' - Passing Cowboy\n\n", 1);
+    typingText("DIALOGUE OPTION:\n", 1);
+    typingText("'Where is the bar?' (b)\n", 1);
+    typingText("'Run away' (r)\n", 1);
+    cin >> choice;
+    choice = tolower(choice);
+    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
+    switch (choice)
+    {
+    case 'b':
+        system("cls");
+        typingText("'Its the big red wooden building in the middle of town. You can't miss it' - Passing Cowboy\n", 5);
+        system("pause");
+        typingText("\n'I guess I should go check it out' - You\n", 5);
+        cont_clr();
+        return 1; // calls the bar() function from game.cpp
+    case 'r':
+        system("cls");
+        typingText("You have chosen to run away\n", 5);
+        cont_clr();
+        ranAway();
+        return 2; // calls the shticks dialogue from game.cpp
+    default:
+        cout << " invalid input: try again.\n";
+        cont_clr();
+        return minidialogue();
+        
+    }
 }
+
+// BAR DIALOGUE -------------------------------------------------------------------------------------------------------------------------------
 
 void Narrative::barDialogue()
-// do i need to define the functions globally or can i do it in their own dialogue functions??
-{   
-    cout << "bar stuff" << endl;
-    
-
-    typingText("The Bar smells like a mixture cigarettes, gunpowder and cheap alcohol.", 5);
+{
+    typingText("The bar smells like a mixture cigarettes, gunpowder and cheap alcohol.", 5);
     cont_clr();
     typingText("You hear shouting in the back of the bar.", 5);
     cont_clr();
     typingText("Path Option: \n", 1);
-    typingText("Would you like to:", 1);
-    typingText("1. Go outside and investigate", 1);
-    typingText("2. Go get a drink at the bar", 1);
+    typingText("Would you like to:\n", 1);
+    typingText("(1) Go outside and investigate\n", 1);
+    typingText("(2) Go get a drink at the bar\n", 1);
     char key;
     do
     {
@@ -154,190 +182,67 @@ void Narrative::barDialogue()
             goToBar();
             break;
         default:
-            cout << key << " is invalid, Please try again.";
+            cout << "Invalid input. Please try again.";
             cont_clr();
+            barDialogue();
         }
     } while (key != '1' && key != '2');
-
-
 }
 
-void Narrative::shticksDialogue()
-{   
-    cout << "outlaw stuff" << endl;
-}
-
-void Narrative::churchDialogue()
+// bar functions:
+void Narrative::goToBar() 
 {
-    cout << "holy spiel" << endl;
-
-
-}
-
-void Narrative::caveDialogue()
-{
-    cout << " Paul's Cave" << endl;
-}
-
-void Narrative::dialogueOneA()
-{
-    char choice;
-    system("cls");
-    typingText("'Theres been a shootout in the bar.' - Passing Cowboy\n\n", 5);
-    typingText("DIALOGUE OPTION:\n", 1);
-    typingText("'Why was there a shootout?' (w)\n", 1);
-    typingText("'Where is the bar?' (b)\n", 1);
-    cin >> choice;
-    choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
-    switch (choice)
+    typingText("\n\nWelcome!\n\nWhat can I get for you today?\n\n", 5);
+    typingText("MENU:\n1.(...scutter bubbly, bubbly scutter...etc)\n\n", 1);
+    // switch statement -  oisin, you can add something here for the scutter juice item or anything with the menu
+    typingText("Would you be interested in playing a little game? It's high risk but also... high reward...\n\n", 1);
+    typingText("DIALOGUE OPTION:\n",1);
+    typingText("(1) Yeah sure, why not... \n", 1);
+    typingText("(2). Sorry I'm not so interested. I'd rather go outside and see what that noise is about.\n\n", 1);
+    char key;
+    do
     {
-    case 'w':
-        system("cls");
-        typingText("'I don't know. \n'Theres always shootouts at the bar'\n 'But I sure as hell ain't stickin' around!' - Passing Cowboy\n", 5);
-        system("pause");
-        minidialogue();
-        break;
-    case 'b':
-        system("cls");
-        typingText("'Its the big red wooden building in the middle of town'\n'You can't miss it' - Passing Cowboy\n\n", 5);
-        cont_clr();
-        typingText("'I guess I should go check it out' - You\n", 5);
-        cont_clr();
-        
-        barDialogue(); // goes to the bar
-        break;
-    }
-}
-int Narrative::minidialogue()
-{
-    char choice;
-    typingText("DIALOGUE OPTION:\n", 1);
-    typingText("'Where is the bar?' (b)\n", 1);
-    typingText(" 'Run away' (r)\n", 1);
-    cin >> choice;
-    choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
-    switch (choice)
-    {
-    case 'b':
-        system("cls");
-        typingText("'Its the big red wooden building in the middle of town'\n'You can't miss it' - Passing Cowboy\n", 5);
-        system("pause");
-        typingText("'I guess I should go check it out' - You\n", 5);
-        cont_clr();
-
-        // barDialogue(); // chose to go to the bar.
-        return 1;
-       // break;
-    case 'r':
-        system("cls");
-        typingText("You have chosen to run away\n", 5);
-        cont_clr();
-
-        ranAway();
-        
-         // shticksDialogue(); // chose to run away so now he goes to the shticks;
-        return 2;      
-        //break;
-        default:
-        cout << " invalid input: try again.\n";
-        minidialogue();
-        break;
-        // return minidialogue();
-    }
-    return 0;
-}
-
-void Narrative::dialogueTwoA()
-{
-    char choice;
-    typingText("Path Option:\n(A)Go to the bar\n(B)Go inside the Sheriff's office and ask why they arent doing anything\n", 1);
-    cin >> choice;
-    choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
-    switch (choice)
-    {
-    case 'a':
-    {
-        Publican pub;
-        system("cls");
-        typingText("You have chosen to go into the bar\n", 5);
-        cont_clr();
-
-        pub.pubText();
-
-        break;
-    }
-    case 'b':
-        system("cls");
-        typingText("You have chosen to go to the sheriff's office\n", 5);
-        // doesnt have to be sherriffs, could be whatever you want it to be, just make sure to change the text in the cout statement above
-        cont_clr();
-        // Sheriff's office sequence here
-        break;
-    }
-}
-
-void Narrative::ranAway()
-{
-    typingText("You flee into the crowd and disappear before the cowboy can catch up.", 5);
-    cout << "\n";
-    cont_clr();
-}
-
-void Narrative::goToBar() // bar function
-{
-     typingText("Welcome!\nWhat can I get for you today?\n", 5);
-        typingText("MENU:\n1.(...scutter bubbly, bubbly scutter...etc)\n", 1);
-        // switch statement
-        typingText("Would you be interested in playing a little game?\nIt high risk but also... high reward...\n",1);
-        typingText("(1) Yeah sure, why not... ", 1);
-        typingText("(2). Sorry I'm not so interested. I'd rather go outside and see what that noise is about.", 1);
-        char key;
-        do
+        key = _getch();
+        switch (key)
         {
-            key = _getch();
-            switch (key)
-            {
-            case '1':
-                typingText("That's what I like to hear.",1);
-                gambling(); // gambling sequence called
-                
-                typingText("There is still something going on outside, I guess ill check it out - You\n",1);
-                investigateOutside();
-                break;
-            case '2':
-                investigateOutside();
-                break;
-            default:
-                cout << key << " is invalid, Please try again.";
-                cont_clr();
-            }
-        } while (key != '1' && key != '2');
+        case '1':
+            typingText("That's what I like to hear.", 1);
+            cont_clr();
+            gambling(); // gambling minigame (function is defined below)
 
+            typingText("'There is still something going on outside, I guess ill check it out' - You\n", 1);
+            investigateOutside();
+            break;
+        case '2':
+            investigateOutside();
+            break;
+        default:
+            cout << key << " is invalid, Please try again.";
+            cont_clr();
+            goToBar();
+        }
+    } while (key != '1' && key != '2');
 }
 
 void Narrative::investigateOutside() // bar function
 {
-       // this is where the fight will happen
-        typingText("Outside you see an well known outlaw, Dusty longbottom, causing a ruckus.\n",1);
-        cont_clr();
-        typingText("Yall know im part of the crusty crew of outlaws! You owe big Paul money!! - Dusty\n",1);
-        cont_clr();
-        typingText("You catch the attention of the rustic cowboy you as you enter into the outside area.\nHey your that bounty hunter looking for Paul aint ya? - Dusty",1);
-        cont_clr();
-        // fight sequence:
+    cont_clr();
+    typingText("Outside you see an well known outlaw, Dusty longbottom, causing a ruckus.\n", 1);
+    cont_clr();
+    typingText("'Yall know im part of the crusty crew of outlaws! You owe big Paul money!!' - Dusty\n", 1);
+    cont_clr();
+    typingText("You catch the attention of the rustic cowboy you as you enter into the outside area.\n\n'Hey your that bounty hunter looking for Paul aint ya?' - Dusty", 1);
+    cont_clr();
+    // fight sequence:
 
-        // end of fight sequence:
-        typingText("Dusty roles on the ground in pain\n",1);
-        cont_clr();
-        typingText("Fine, I'll tell you what you want!\n Everything your looking for is in that old church at the end of town! I swear!",1);
-        cont_clr();
-        typingText("...- You\n",1);
+    // end of fight sequence:
+    typingText("Dusty roles on the ground in pain\n", 1);
+    cont_clr();
+    typingText("'Fine, I'll tell you what you want!'\n\n'Everything your looking for is in that old church at the end of town! I swear!'", 1);
+    cont_clr();
+    typingText("'A church? interesting... I'll go check it out.' - You\n", 1);
+    cont_clr();
 
-        // church dialogue??
-        churchDialogue(); // goes to the church (i should be calling the array so theres a descrition attached to the place too)
 }
 
 void Narrative::gambling() // bar function
@@ -345,6 +250,202 @@ void Narrative::gambling() // bar function
     // Oisin, you can add the gambling sequence here and some dialgoue if you feel like it.
 }
 
+
+// SHTICKS DIALOGUE -------------------------------------------------------------------------------------------------------------------------
+
+void Narrative::shticksDialogue()
+{
+    cout << "outlaw stuff(jacks minigame and stuff)" << endl;
+
+}
+
+
+
+// CHURCH DIALOGUE ---------------------------------------------------------------------------------------------------------------------------
+
+void Narrative::churchDialogue()
+{
+    
+    typingText("The church smells woody and the atmosphere is chilly.", 5);
+    cont_clr();
+    typingText("In the corner of your eye you spot something shiny in the wall.", 5);
+    cont_clr();
+    typingText("Looking a little closer it seems to be a vault!.\n\nWould you like to unlock it?\n\n", 5);
+    typingText("DIALOGUE OPTION\n",1);
+    typingText("(1) Yeah, I want to see whats inside.\n", 1);
+    typingText("(2) No this is not the right thing to do.\n", 1);
+    
+    
+    char key;
+    cin >> key;
+    switch(key)
+    {
+        case '1':
+        typingText("*****THE ESTEEMED VAULT OF THE HOLY CHURCH*****\n     You have 1 attempt...\n\n",1);
+        typingText("'Hmmm its a 4 digit code... where have I seen that before...'.", 5);
+        cont_clr();
+        typingText("PLease enter the code\n\n",1);
+        unlockTheVault();
+        break;
+        
+        case '2':
+        typingText("\n'What else is around here?' - you",1);
+        break;
+        default: 
+        cerr << "invalid input";
+        churchDialogue();// restarts the dialogue if its wrong for now
+
+    }
+    cont_clr();
+    typingText("Looking around the empty church, you find a small notebook at the back of the altar",1);
+    cont_clr();
+    typingText("'Cave Of Treasures.. interesting title...'",1);
+    cont_clr();
+    typingText("You open the notebook to the most recent page",1);
+    cont_clr();
+    typingText("'The boss Paul resides in a cave 20 miles west of here with all his stolen bounty.\n\nThe secret the way to cave is found on a map buried in captain smchucks hand'",1);
+    cont_clr();
+    typingText("There doesn't seem to be anything else here, I'll go check outside",1);
+    cont_clr();
+    typingText("***THE CEMETARY***",5);
+    cont_clr();
+    typingText("'It's an earie place around here'\n\nYou start inspecting the gravestones",1);
+    cont_clr();
+    typingText("One particular name catches your eye...\n\n'Captain Tom Smuchks', thats pretty lucky ay? - You\n\n",5);
+    typingText("GAME OPTION:\n",1);
+    typingText("(1) dig this grave?\n",1);
+    typingText("(2) Thats to much hassle I dont need a map\n",1);
+    
+    char choice;
+    cin >> choice;
+    switch(choice)
+    {
+        case '1':
+        graveDigging();
+        break;
+        case '2':
+        typingText("\n'I'll head west and find the cave, I have what i need.' - You",1);
+        break;
+        default:
+        cerr << "Invalid input. try again. ";
+        churchDialogue(); // restarts whole dialogue
+    }
+   
+
+}
+
+// church functions:
+void Narrative::unlockTheVault()
+{
+    int code;
+    cin >> code;
+    if(code == 5185)
+    {
+        typingText("\n\nYou have cracked the vault!",1);
+        cont_clr();
+        typingText("You have unlocked a new weapen\n\n   --The Holy Bible--\n\n Would you like to equip it?",1);
+        // yes or no // idk how you wanna pick up weapons
+    }
+    else
+    {
+        typingText("You have entered the wrong code!!\n\n",1);
+        typingText("All the lights turn on and the warden is alerted!\n\n",1);
+        typingText("'Hey thief! We're going to have take you away!' - Warden\n",1);
+        // fight with the warden // lose restart
+    }
+}
+
+void Narrative::graveDigging()
+{
+    typingText("With a nearby shovel you start digging",1);
+    cont_clr();
+    typingText("After a a good while you hit something solid.",1);
+    cont_clr();
+    typingText("Cracking the coffin open, A strong scent of death hits you",1);
+    cont_clr();
+    typingText("Pushing through the smell you reach for the map... the captains finger twitchs...",1);
+    cont_clr();
+    typingText("The corpse shoots up and grabs your arm with bony fingers\n\n'I think you're trying to steal somethin of mine boy' - Zombie Shmucks\n\n",1);
+    typingText("Jumping back you reach for your weapon!",1);
+    cont_clr();
+
+    // fight with zombie shmucks!!!
+    // if you lose you restart
+
+    // if you win:
+    typingText("After putting the zombie captain to rest, you see the crumbled map on the ground",1);
+    cont_clr();
+    typingText("Picking it up, you read the contents\n\n\n",1);
+    typingText("'Secret tunnel to Pauls lair - avoiding all his men!'",1);
+    cont_clr();
+    typingText("'I'll head north through the secret tunnel and meet Paul when he least expects it!'",1);
+    
+}
+
+
+// CAVE DIALOGUE -------------------------------------------------------------------------------------------------------------------------------------------------
+void Narrative::caveDialogue()
+{
+    cout << " Paul's Cave" << endl;
+
+    typingText("We finally made it...",1);
+    riddle();
+
+
+}
+
+// cave functions:
+void Narrative::mapRoute()
+{
+    cout << "route if you got the map - skips the entrance?";
+}
+
+void Narrative::riddle()
+{
+    typingText("Upon entering the secret tunnel, you are faced with a giant troll guarding the gate.",1);
+    cont_clr();
+    typingText("Brandishing his weapon, he turns to you...\n\n ",1);
+    typingText("'You have found this unspoken entrance to the cave, but dont think its so easy to pass...' - Troll ",1);
+    cont_clr();   
+    typingText("'You have 3 attempt to guess this riddle.\n\nIf you answer correctly you may pass. If not...you die.\n\nAre you ready?' - Troll ",1);
+    cont_clr();
+    typingText("The more you take, the more you leave behind...What am I? - Troll\n\n\n",1);
+    
+    string ans;
+    bool correct = false;
+    int const MAX_ATTEMPTS = 3;
+    for(int i; i <= MAX_ATTEMPTS; i++)
+    {
+        typingText("\nEnter you answer:",1);
+        cin >> ans;
+
+        if(ans == "footsteps")
+        {
+            correct = true;
+            break;
+        }
+        cout << "WRONG! Attempts remaining " << MAX_ATTEMPTS - i << "\n" << endl;
+    }
+
+    if(correct)
+    {
+        typingText("Correct. You may proceed\n\n",1);
+        cont_clr();
+        // go to paul
+    }
+    else
+    {
+        typingText("YOU HAVE FAILED...\n\n",1);
+        typingText("You must fight the troll.",1);
+        cont_clr();
+    } 
+   
+
+   
+
+}
+
+// displaying the narrative functions ---------------------------------------------------------------------------------------------------------------------------
 void Narrative::typingText(std::string text, int delay)
 {
     for (int i = 0; i < text.length(); i++)
@@ -361,4 +462,11 @@ void Narrative::cont_clr()
     cout << "\n\n";
     system("pause");
     system("cls");
+}
+
+void Narrative::ranAway()
+{
+    typingText("You flee into the crowd and disappear before the cowboy can catch up.", 5);
+    cout << "\n";
+    cont_clr();
 }

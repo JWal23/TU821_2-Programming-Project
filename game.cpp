@@ -12,13 +12,13 @@ using namespace std;
 
 bool Game::Initl() // runs the game
 {
-    manager.createPlaces(); // creates the 5 places when the game starts
+    manager.createPlaces(); // creates the 5 places when the game starts //DK
     return true;
 }
 
 void Game::ProcInpts()
 {
-    // this sequence of code: if your in the settings or instructions,
+    // this sequence of code: if your in the settings or instructions, // DK
     // press any key (character) to go back to the main menu
 
     if (currentState == Instructions || currentState == Settings)
@@ -84,7 +84,7 @@ void Game::Draw()
     //(its just a text based game so it will be mostly cout statements ie from narative.cpp)
     // GAME MENU
 
-    if (currentState == MENU)
+    if (currentState == MENU) // DK
     {
         cout << "****MAIN MENU****" << endl;
         cout << "(1) Play " << endl;
@@ -101,17 +101,17 @@ void Game::Draw()
         cout << "(1) Continue Game " << endl;
         cout << "(2) New Game " << endl;
         cout << "(3) Exit" << endl;
-        // startAdventure(); // starts the game
         char picker = _getch();
         switch (picker)
         {
         case '1':
-            plr.loadCharacter();
+           // plr.loadCharacter();
             devSkip(plr);
             break;
         case '2':
-            plr.characterCreator();
-            devSkip(plr);
+            //plr.characterCreator();
+           // devSkip(plr);
+            home();
             break;
         case '3':
             g_isRunning = false;
@@ -142,12 +142,12 @@ void Game::Draw()
     }
 }
 
-// seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes.
+// seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes. // DK
 void Game::home()
 {
     Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
     currentPlace.displayPlace(); // displays place
-    story.homeDialogue(); //  calls places story
+    // story.homeDialogue(); //  calls places story
 
     int choice = story.homeDialogue(); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
 
@@ -159,6 +159,8 @@ void Game::home()
     {
         shticks();
     }
+    church();
+    cave();
     
 }
 void Game::devSkip(Player& player)
@@ -206,36 +208,6 @@ void Game::cave()
     story.caveDialogue();
 }
 
-// void Game::startAdventure()
-// {
-//     std::cout << "Game Started (placeholder)" << endl;
-//     system("pause");
-//     system("cls");
-//     // HOME
-//     // Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
-//     // currentPlace.displayPlace(); // displays place
-//     // story.homeDialogue(); //  calls places story
-
-//     // // BAR
-//     // currentPlace = manager.getPlace(1); // retrieves place from array. Since currentPlace already exists we dont need to create it again. we replace its content with the next location
-//     // currentPlace.displayPlace(); // displays place
-//     // story.barDialogue(); // calls places story
-
-//     // // SHTICKS
-//     // currentPlace = manager.getPlace(2);
-//     // currentPlace.displayPlace();
-//     // story.shticksDialogue();
-
-//     // // CHURCH
-//     // currentPlace = manager.getPlace(3);
-//     // currentPlace.displayPlace();
-//     // story.churchDialogue();
-
-//     // // CAVE
-//     // currentPlace = manager.getPlace(4);
-//     // currentPlace.displayPlace();
-//     // story.caveDialogue();
-// }
 
 Game::Game()
     : g_isRunning{true} // initialize game state to running by setting g_isRunning to true

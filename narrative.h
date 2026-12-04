@@ -3,13 +3,14 @@
 #include <string>
 #include <iostream>
 
+
 class Narrative
 {
 private:
+    
     // smaller functions of dialogue to fit into the main areas.
-    void outside_house();
-    void dialogueOneA();
-    void dialogueTwoA();
+    int outside_house();
+    //int dialogueOneA();
     int minidialogue();
     void ranAway();
    
@@ -18,6 +19,14 @@ private:
     void investigateOutside();
     void gambling();
 
+    // church functions
+    void unlockTheVault();
+    void graveDigging();
+    
+    // cave functions
+    void mapRoute();
+    void riddle();
+    
 public:
     Narrative();
     ~Narrative();
