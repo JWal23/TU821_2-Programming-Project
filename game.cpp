@@ -86,6 +86,7 @@ void Game::Draw()
 
     if (currentState == MENU) // DK
     {
+        cout << "****HOUNTY BUNTER****\n\n" << endl;
         cout << "****MAIN MENU****" << endl;
         cout << "(1) Play " << endl;
         cout << "(2) Instructions" << endl;
@@ -142,6 +143,7 @@ void Game::Draw()
     }
 }
 
+// GAME FUNCTIONS - THE AREAS -----------------------------------------------------------------------------------------------------------------------------------------------
 // seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes. // DK
 void Game::home()
 {
@@ -159,23 +161,9 @@ void Game::home()
     {
         shticks();
     }
-    church();
+    church(); // they after either going to the bar or the shticks they must go to the church then the cave.
     cave();
     
-}
-void Game::devSkip(Player& player)
-{
-    Inventory inv;
-    Loot lt;
-    // calling chest menu with revolver & shotgun
-    lt.chest_menu(0, 1, inv);
-    system("pause");
-    system("cls");
-    lt.chest_menu(5, 6, inv);
-    system("pause");
-    system("cls");
-    // creating enemy paul with 3hp
-    Enemy nme(30, "Paul", 1, inv, player);
 }
 
 void Game::bar()
@@ -208,6 +196,23 @@ void Game::cave()
     story.caveDialogue();
 }
 
+
+// RUNNING THE GAME ---------------------------------------------------------------------------------------------------------------------------------------------
+
+void Game::devSkip(Player& player)
+{
+    Inventory inv;
+    Loot lt;
+    // calling chest menu with revolver & shotgun
+    lt.chest_menu(0, 1, inv);
+    system("pause");
+    system("cls");
+    lt.chest_menu(5, 6, inv);
+    system("pause");
+    system("cls");
+    // creating enemy paul with 3hp
+    Enemy nme(30, "Paul", 1, inv, player);
+}
 
 Game::Game()
     : g_isRunning{true} // initialize game state to running by setting g_isRunning to true

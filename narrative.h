@@ -8,9 +8,10 @@ class Narrative
 {
 private:
     
-    // smaller functions of dialogue to fit into the main areas.
+    // functions of dialogue/events to fit into the main areas
+
+    // home functions 
     int outside_house();
-    //int dialogueOneA();
     int minidialogue();
     void ranAway();
    
@@ -22,10 +23,13 @@ private:
     // church functions
     void unlockTheVault();
     void graveDigging();
+    bool hasMap = false;
     
     // cave functions
     void mapRoute();
+    void normalRoute();
     void riddle();
+    void bossFight();
     
 public:
     Narrative();

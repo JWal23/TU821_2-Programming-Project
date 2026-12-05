@@ -303,13 +303,13 @@ void Narrative::churchDialogue()
     cont_clr();
     typingText("You open the notebook to the most recent page",1);
     cont_clr();
-    typingText("'The boss Paul resides in a cave 20 miles west of here with all his stolen bounty.\n\nThe secret the way to cave is found on a map buried in captain smchucks hand'",1);
+    typingText("'The boss Paul resides in a cave 20 miles west of here with all his stolen bounty.\n\nThe secret way to cave is found on a map buried in captain smchucks hand'",1);
     cont_clr();
-    typingText("There doesn't seem to be anything else here, I'll go check outside",1);
+    typingText("'There doesn't seem to be anything else here, I'll go check outside' - You",1);
     cont_clr();
     typingText("***THE CEMETARY***",5);
     cont_clr();
-    typingText("'It's an earie place around here'\n\nYou start inspecting the gravestones",1);
+    typingText("'It's an earie place around here' - You\n\nYou start inspecting the gravestones",1);
     cont_clr();
     typingText("One particular name catches your eye...\n\n'Captain Tom Smuchks', thats pretty lucky ay? - You\n\n",5);
     typingText("GAME OPTION:\n",1);
@@ -323,9 +323,17 @@ void Narrative::churchDialogue()
         case '1':
         graveDigging();
         break;
+       
         case '2':
-        typingText("\n'I'll head west and find the cave, I have what i need.' - You",1);
+        typingText("\n'I'll head west and find the cave, I have what i need.' - You",1);  
+        cont_clr();
+        typingText("Heading west you begin your journey to Paul.",1);
+        cont_clr();
+        typingText("after many days of trecking through the wasteland you finally reach the cave.",1);
+        cont_clr();
+        hasMap = false;
         break;
+       
         default:
         cerr << "Invalid input. try again. ";
         churchDialogue(); // restarts whole dialogue
@@ -365,7 +373,7 @@ void Narrative::graveDigging()
     cont_clr();
     typingText("Pushing through the smell you reach for the map... the captains finger twitchs...",1);
     cont_clr();
-    typingText("The corpse shoots up and grabs your arm with bony fingers\n\n'I think you're trying to steal somethin of mine boy' - Zombie Shmucks\n\n",1);
+    typingText("The corpse shoots up and grabs your arm with bony fingers\n\n'I think you're trying to steal somethin of mine boy!' - Zombie Shmucks\n\n",1);
     typingText("Jumping back you reach for your weapon!",1);
     cont_clr();
 
@@ -379,6 +387,8 @@ void Narrative::graveDigging()
     typingText("'Secret tunnel to Pauls lair - avoiding all his men!'",1);
     cont_clr();
     typingText("'I'll head north through the secret tunnel and meet Paul when he least expects it!'",1);
+    cont_clr();
+    hasMap = true;
     
 }
 
@@ -386,26 +396,49 @@ void Narrative::graveDigging()
 // CAVE DIALOGUE -------------------------------------------------------------------------------------------------------------------------------------------------
 void Narrative::caveDialogue()
 {
-    cout << " Paul's Cave" << endl;
 
-    typingText("We finally made it...",1);
-    riddle();
+    if(hasMap == true) // if they beat they get the map, so the game reads this as true and the get the secret route.
+    {
+        mapRoute();
+    }
+    else // if not they did not fight the zombie and get the map the go the normal way.
+    {
+        normalRoute();
+    }
 
-
+    bossFight();
 }
 
 // cave functions:
+void Narrative::normalRoute()
+{   
+    typingText("Taking a deep breath...you step into the darkness of the cave...",1);
+    cont_clr();
+    typingText("Paul knows you're here...",1);
+    cont_clr();
+    // 2-3 fights to make it paul? or however many you want
+    
+    typingText("After defeating all of Pauls goons, you make it to the entrance of his residence.\n\nPushing the door open to walk into Pauls lair.",1);
+    cont_clr();
+}
+
 void Narrative::mapRoute()
-{
-    cout << "route if you got the map - skips the entrance?";
+{   
+    typingText("You have been trecking through the harsh mountains for hours now, with no end in sight...",1);
+    cont_clr();
+    typingText("climbing over the next peak, you see a large entrance at the foot of the mountain...",1);
+    cont_clr();
+    typingText("'We finally made it...' - You",1);
+    cont_clr();
+    riddle(); // calls the riddle function
 }
 
 void Narrative::riddle()
 {
-    typingText("Upon entering the secret tunnel, you are faced with a giant troll guarding the gate.",1);
+    typingText("Upon reaching the entrance secret tunnel, you are faced with a giant troll guarding the gate.",1);
     cont_clr();
     typingText("Brandishing his weapon, he turns to you...\n\n ",1);
-    typingText("'You have found this unspoken entrance to the cave, but dont think its so easy to pass...' - Troll ",1);
+    typingText("'You have found this unspoken entrance to the cave, but dont think its so easy to pass...' - Troll",1);
     cont_clr();   
     typingText("'You have 3 attempt to guess this riddle.\n\nIf you answer correctly you may pass. If not...you die.\n\nAre you ready?' - Troll ",1);
     cont_clr();
@@ -414,7 +447,7 @@ void Narrative::riddle()
     string ans;
     bool correct = false;
     int const MAX_ATTEMPTS = 3;
-    for(int i; i <= MAX_ATTEMPTS; i++)
+    for(int i = 1; i <= MAX_ATTEMPTS; i++)
     {
         typingText("\nEnter you answer:",1);
         cin >> ans;
@@ -424,12 +457,12 @@ void Narrative::riddle()
             correct = true;
             break;
         }
-        cout << "WRONG! Attempts remaining " << MAX_ATTEMPTS - i << "\n" << endl;
+        cout << "\nWRONG! Attempts remaining " << MAX_ATTEMPTS - i << "\n" << endl;
     }
 
     if(correct)
     {
-        typingText("Correct. You may proceed\n\n",1);
+        typingText("\nCorrect. You may proceed through the tunnel...\n\n",1);
         cont_clr();
         // go to paul
     }
@@ -438,11 +471,36 @@ void Narrative::riddle()
         typingText("YOU HAVE FAILED...\n\n",1);
         typingText("You must fight the troll.",1);
         cont_clr();
+        // fight the troll
+
+        // if you win then go to paul
+        typingText("You have defeated the troll. You may proceed through the tunnel...",1);
+        cont_clr();
     } 
    
+    typingText("Reaching the end of the tunnel. You push open the a small wooden door.",1);
+    cont_clr();
+    
+}
 
-   
+void Narrative::bossFight()
+{
+    typingText("'I didnt expect you to make it this far boy...' - Big Paul",1);
+    cont_clr();
+    typingText("'You have come for my bounty ay? Lets see if you can take it!' - Big Paul",1);
+    cont_clr();
+    
+    //fight paul
 
+    typingText("*******CONGRATULATIONS*********\n\n",1);
+    typingText("You have beaten Paul and ended his tiereny!",1);
+    cont_clr();
+    typingText("You have recieved his bounty and the town rejoices at their newfound peace.",1);
+    cont_clr();
+    typingText("Thank you for playing our game!\n\n",5);
+    typingText("*****HOUNTY BUNTER*****",5);
+    cont_clr();
+    
 }
 
 // displaying the narrative functions ---------------------------------------------------------------------------------------------------------------------------
