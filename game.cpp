@@ -11,15 +11,15 @@ using namespace std;
 // look at the name of the .cpp, and find its corresponding .h file,
 // they are in the same folder as the .cpp files
 
-bool Game::Initl()
+bool Game::Initl() // runs the game
 {
-    manager.createPlaces(); // creates the 5 places when the game starts
+    manager.createPlaces(); // creates the 5 places when the game starts //DK
     return true;
 }
 
 void Game::ProcInpts()
 {
-    // this sequence of code: if your in the settings or instructions,
+    // this sequence of code: if your in the settings or instructions, // DK
     // press any key (character) to go back to the main menu
 
     if (currentState == Instructions || currentState == Settings)
@@ -80,8 +80,9 @@ void Game::Draw()
     //(its just a text based game so it will be mostly cout statements ie from narative.cpp)
     // GAME MENU
 
-    if (currentState == MENU)
+    if (currentState == MENU) // DK
     {
+        cout << "****HOUNTY BUNTER****\n\n" << endl;
         cout << "****MAIN MENU****" << endl;
         cout << "(1) Play " << endl;
         cout << "(2) Instructions" << endl;
@@ -97,28 +98,24 @@ void Game::Draw()
         cout << "(1) Continue Game " << endl;
         cout << "(2) New Game " << endl;
         cout << "(3) Exit" << endl;
-        // startAdventure(); // starts the game
-        char picker;
-        do
+        char picker = _getch();
+        switch (picker)
         {
-            switch (picker = _getch())
-            {
-            case '1':
-                plr.loadCharacter(inventory);
-
-                break;
-            case '2':
-                plr.characterCreator();
-
-
-                break;
-            case '3':
-                g_isRunning = false;
-                break;
-            default:
-                currentState == Play;
-            }
-        } while (picker != '1' && picker != '2' && picker != '3');
+        case '1':
+            // plr.loadCharacter(inventory);
+            devSkip(plr, inventory);
+            break;
+        case '2':
+            //plr.characterCreator();
+           // devSkip(plr);
+            home();
+            break;
+        case '3':
+            g_isRunning = false;
+            break;
+        default:
+            currentState == Play;
+        }
     }
     else if (currentState == Instructions)
     {
@@ -142,13 +139,63 @@ void Game::Draw()
     }
 }
 
-void Game::startAdventure()
+// GAME FUNCTIONS - THE AREAS -----------------------------------------------------------------------------------------------------------------------------------------------
+// seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes. // DK
+void Game::home()
 {
-    std::cout << "Game Started (placeholder)" << endl;
-    system("pause");
-    system("cls");
+    Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
+    currentPlace.displayPlace(); // displays place
+    // story.homeDialogue(); //  calls places story
+
+    int choice = story.homeDialogue(); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
+
+    if(choice == 1)
+    {
+        bar();
+    }
+    else if (choice == 2)
+    {
+        shticks();
+    }
+    church(); // they after either going to the bar or the shticks they must go to the church then the cave.
+    cave();
+    
 }
-void Game::devSkip(Player &player, Inventory &inv)
+
+void Game::bar()
+{
+    Place currentPlace = manager.getPlace(1); // retrieves place from array. Since currentPlace already exists we dont need to create it again. we replace its content with the next location
+    currentPlace.displayPlace(); // displays place
+    story.barDialogue(); // calls places story   
+}
+
+void Game::shticks()
+{
+    
+    Place currentPlace = manager.getPlace(2);
+    currentPlace.displayPlace();
+    story.shticksDialogue();
+}
+
+void Game::church()
+{
+    // CHURCH
+    Place currentPlace = manager.getPlace(3);
+    currentPlace.displayPlace();
+    story.churchDialogue();
+}
+
+void Game::cave()
+{
+    Place currentPlace = manager.getPlace(4);
+    currentPlace.displayPlace();
+    story.caveDialogue();
+}
+
+
+// RUNNING THE GAME ---------------------------------------------------------------------------------------------------------------------------------------------
+
+void Game::devSkip(Player& player, Inventory& inv)
 {
     Loot lt;
 
