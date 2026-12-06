@@ -11,9 +11,31 @@ class Inventory;
 class Player
 {
 private:
-    Inventory* Inventory;
+    Inventory *inventory;
+    string password;
+    string userName;
+
+    int hp;
+    int xtraHp;
 
 public:
+    
+    Player();
+    ~Player();
+
+    int getHp() { return hp; }
+    void setHp(int hlth) { hp = hlth; }
+
+    int getXtraHp() { return xtraHp; }
+    void setXtraHp(int xtr) { xtraHp = xtr; }
+    void addXtraHp(int xtr) { xtraHp += xtr; } // unused in final version
+
+    string getUser(){return userName;}
+    
+    void characterCreator();
+    void loadCharacter(Inventory& inventory);
+    void saveState(Inventory& inventory);
+
 };
 
 class GunsNArmour
@@ -38,6 +60,7 @@ public:
     int getAmmo() { return ammo; }
     int getBonusHp() { return bonusHp; }
     string getName() { return gunName; }
+    ItemTier getTier() {return tier;}
 };
 
 class Inventory
@@ -49,7 +72,11 @@ private:
 public:
     Inventory();
     ~Inventory();
-    void take();
+    void take(int gunTake, int gOrA);
     GunsNArmour *items[2];
-    GunsNArmour *getItem(int index); // add definition
-};
+    GunsNArmour *getItem(int index);
+    int gCtr = 0;
+    int aCtr = 0;
+    void changeGCtr(int x){gCtr = x;}
+    void changeACtr(int x){aCtr = x;}
+}; 

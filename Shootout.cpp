@@ -12,7 +12,6 @@
 void Shootout::strangerDialogue()
 {
     Narrative nar;
-    MiniGames mini;
     nar.typingText("You see a stranger approaching you",5);
     nar.cont_clr();
     nar.typingText("Stranger: Who are you? I don't recognise you.",5);
