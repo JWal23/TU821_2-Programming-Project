@@ -246,7 +246,7 @@ void Game::devSkip(Player &player, Inventory &inv)
     // player.saveState(inventory);
     HeadsOrTails play;
     play.gamble(inv, player);
-    abort();
+
 }
 
 Game::Game()

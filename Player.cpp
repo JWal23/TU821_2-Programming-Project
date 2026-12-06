@@ -8,7 +8,7 @@ Inventory::Inventory()
 {
     allGunsNArmour = new GunsNArmour *[MAXGARRAY];
     allGunsNArmour[0] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0); // name, gun or armour, damage, ammo, extrahp.
-    allGunsNArmour[1] = new GunsNArmour("Shotgun", ItemTier::Gun, 5, 2, 0);
+    allGunsNArmour[1] = new GunsNArmour("Double-Barrel Shotgun", ItemTier::Gun, 5, 2, 0);
     allGunsNArmour[2] = new GunsNArmour("Platinum Deagle", ItemTier::Gun, 8, 7, 0);
     allGunsNArmour[3] = new GunsNArmour("Holy Bible", ItemTier::Gun, 100, 100, 0);
     allGunsNArmour[4] = new GunsNArmour("AK-47", ItemTier::Gun, 6, 30, 0);
@@ -19,6 +19,8 @@ Inventory::Inventory()
     allGunsNArmour[8] = new GunsNArmour("Cowboy Boots", ItemTier::Armour, 0, 0, 5);
     allGunsNArmour[9] = new GunsNArmour("Buckskin Coat", ItemTier::Armour, 0 ,0, 15);
     allGunsNArmour[10] = new GunsNArmour("Lever-Action Rifle", ItemTier::Gun,  7, 1, 0);
+    allGunsNArmour[11] = new GunsNArmour("Smith and Wessen 642", ItemTier::Gun,  10, 5, 0);
+    
     // allGunsNArmour[8] = new GunsNArmour("Nothing", ItemTier::Armour, 0, 0, 0); // dont need
     items[0] = nullptr; // for guns
     items[1] = nullptr; // for armour
