@@ -1,5 +1,8 @@
 #pragma once
 
+// unused due to too little time, however ideally it would create a healthbar
+// in fighting scenes such as when enemy overload constructor is called.
+
 class HealthBar
 {
 private:
@@ -22,14 +25,13 @@ private:
     char getHealthChar() { return healthChars; }
     char getHpBarCasStrt() { return hpBarCasingStart; }
     char getHpBarCasEnd() { return hpBarCasingEnd; }
-    char getXtrHpCasStrt() { return extraHpCasingEnd; }
+    char getXtrHpCasStrt() { return extraHpCasingStart; }
     char getXtrHpCasEnd() { return extraHpCasingEnd; }
     char getXtrHpChar() { return extraHealthChar; }
     int getX() { return x; }
     int getY() { return y; }
 
 public:
-
     void showHp();
     HealthBar();
     ~HealthBar();

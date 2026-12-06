@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <conio.h>
 
+#include "Player.h"
 // Goal:
 // Give a gun or armour, play a game, chance to win a
 // better weapon or armour (depends on input),
@@ -37,12 +38,13 @@ private:
     void setDelay(int del) { delay = del; }
     int getX() { return x; }
     int getY() { return y; }
-    void gamble(HANDLE &handle, COORD &pos);
     void gnrtHRT();
     int getDelay() { return delay; }
+    string flipAnimate();
 
 public:
     HeadsOrTails();
     ~HeadsOrTails();
-    void flipAnimate();
+    void gamble(Inventory &inventory,Player &player);
+
 };

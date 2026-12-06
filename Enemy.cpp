@@ -145,10 +145,10 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
     int damageToDeal;
     // int damageDoer = (rand() % 5) + 1; //old idea, didnt work correct
     if (dif == 1)
-        damageToDeal = (rand() % (dif * 2)); // will scale with difficulty (minimum 1 max 10 damage)
+        damageToDeal = (rand() % (dif * 2)); // will scale with difficulty (minimum 0 max 2 damage)
 
     else
-        damageToDeal = (rand() % (dif * 2)) + 1; // will scale with difficulty (minimum 1 max 10 damage)
+        damageToDeal = rand() % ((dif) + 1); // will scale with difficulty (minimum 1 max 10 damage)
 
     nar.typingText(getBaddyName(), 1);
     nar.typingText("'s go!\n", 1);
@@ -183,28 +183,7 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
         //   this is for regular hp...
         if (player.getXtraHp() <= 0 && damageToDeal > 0)
         {
-            // switch (damageDoer)
-            // {
-            // case (1):
             player.setHp(player.getHp() - damageToDeal);
-            //     break;
-
-            // case (2):
-            //     player.setHp(player.getHp() - damageToDeal);
-            //     break;
-
-            // case (3):
-            //     player.setHp(player.getHp() - damageToDeal);
-            //     break;
-
-            // case (4):
-            //     player.setHp(player.getHp() - damageToDeal);
-            //     break;
-
-            // case (5):
-            //     player.setHp(player.getHp() - damageToDeal);
-            //     break;
-            // }
         }
     }
     if (player.getHp() < 0)

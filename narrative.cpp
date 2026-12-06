@@ -27,49 +27,17 @@ void Narrative::intro() // intro sequence of the game, this is the first part of
     cont_clr();
     typingText("It's scortching hot outside", 5);
     cont_clr();
-    typingText("That was a weird dream", 5);
-    // this will lead on to the fact they have gear left on the dresser from previus run
-    cont_clr();
 
-    /*
-     make sure to add the if:
-     if(had gear and died){cout << "There seems to be a(n) " << ...
-     ITEM_FROM_DEATH << " on the dresser \n I wonder why?" << endl
-     update inventory to hold item}
-    */
+    typingText("You stand up and walk over to your storage chest and open it up", 5);
+    cout << endl;
+    loot.chest_menu(0, 2, inv); // creates a chest menu with a shotgun or a revolver, and passes inv object
 
-    do
-    {
-        typingText("You stand up and walk over to your storage chest...", 5);
-        cout << endl;
-        typingText("Would you like to open it, or exit through the front door?", 5);
-        cout << endl;
-        typingText("Open (O)", 1);
-        cout << "\n";
-        typingText("\nExit(E)\n", 1);
-        cout << endl; // First dialogue option
-        cin >> choice;
-
-        choice = tolower(choice);
-        if (choice != 'o' && choice != 'e')
-        {
-            typingText("Please enter an shown input\n", 1);
-            cont_clr();
-        } // if the user inputs anything other than 'o' or 'e', it will display an error message
-          // and ask them to try again
-
-    } while (choice != 'o' && choice != 'e'); // while loop will keep asking the user for input until they enter a valid option
-
-    if (choice == 'o')
-    {
-        loot.chest_menu(0, 2, inv);
-    }
-    else if (choice == 'e')
-    {
-        typingText("You have exited through the front door\n", 5);
-        // this skips the chest squence and goes straight outside with no gear.
-        cont_clr();
-    }
+    // else if (choice == 'e')
+    // {
+    // typingText("You have exited through the front door\n", 5);
+    // this skips the chest squence and goes straight outside with no gear.
+    // cont_clr();
+    // } For simplicity sake make it so you always get a gun
 }
 
 void Narrative::outside_house()
@@ -81,27 +49,29 @@ void Narrative::outside_house()
     cont_clr();
     typingText("The air is dry and hot, you can feel the sweat dripping down your face\n", 5);
     cont_clr();
+    cout << "*BANG*\n";
     typingText("You hear a gunshot in the distance, you look around and see a small group of people running towards you\n\n", 5);
     typingText("DIALOGUE OPTION:\n", 1);
     typingText("Would you like to ask them what's going on, or run away?\n", 1);
-    typingText("Ask (a)\n Run (r)\n", 1);
+    typingText("1) Ask\n2) Run\n", 1);
     // dialogue was changed from this to being done in functions below, its much cleaner i advise you do the same
-    cin >> choice;
-    choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
-    switch (choice)
+    char choic;
+    do
     {
-    case 'a':
-        system("cls");
-        dialogueOneA();
-        break;
-    case 'r':
-        system("cls");
-        typingText("You have chosen to run away\n", 5);
-        cont_clr();
-        ranAway();
-        return;
-    }
+        switch (choic = _getch())
+        {
+        case '1':
+            system("cls");
+            dialogueOneA();
+            break;
+        case '2':
+            system("cls");
+            typingText("You have chosen to run away\n", 5);
+            cont_clr();
+            ranAway(); // doill add what heppens when they run here!
+            return;
+        }
+    } while (choic != '1' && choic != '2');
 
     typingText("You have entered the town, and see the big red wooden building the cowboy was talking about\n", 5);
     cont_clr();
@@ -132,12 +102,12 @@ void Narrative::homeDialougue()
 }
 
 void Narrative::barDialogue()
-{   
+{
     cout << "bar stuff" << endl;
 }
 
 void Narrative::shticksDialogue()
-{   
+{
     cout << "outlaw stuff" << endl;
 }
 
@@ -157,55 +127,55 @@ void Narrative::dialogueOneA()
     system("cls");
     typingText("'Theres been a shootout in the bar.' - Passing Cowboy\n\n", 5);
     typingText("DIALOGUE OPTION:\n", 1);
-    typingText("'Why was there a shootout?' (w)\n", 1);
-    typingText("'Where is the bar?' (b)\n", 1);
-    cin >> choice;
-    choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
-    switch (choice)
+    typingText("1) 'Why was there a shootout?'\n", 1);
+    typingText("2) 'Where is the bar?'\n", 1);
+    char choie;
+    do
     {
-    case 'w':
-        system("cls");
-        typingText("'I don't know. \n'Theres always shootouts at the bar'\n 'But I sure as hell ain't stickin' around!' - Passing Cowboy\n", 5);
-        system("pause");
-        minidialogue();
-        break;
-    case 'b':
-        system("cls");
-        typingText("'Its the big red wooden building in the middle of town'\n'You can't miss it' - Passing Cowboy\n\n", 5);
-        cont_clr();
-        typingText("'I guess I should go check it out' - You\n", 5);
-        cont_clr();
-        break;
-    }
+        switch (choie = _getch())
+        {
+        case '1':
+            system("cls");
+            typingText("'I don't know. \n'Theres always shootouts at the bar'\n 'But I sure as hell ain't stickin' around!' - Passing Cowboy\n", 5);
+            system("pause");
+            minidialogue();
+            break;
+        case '2':
+            system("cls");
+            typingText("'Its the big red wooden building in the middle of town'\n'You can't miss it' - Passing Cowboy\n\n", 5);
+            cont_clr();
+            typingText("'I guess I should go check it out' - You\n", 5);
+            cont_clr();
+            break;
+        }
+    } while (choie != '1' && choie != '2');
 }
 void Narrative::minidialogue()
 {
     char choice;
     typingText("DIALOGUE OPTION:\n", 1);
-    typingText("'Where is the bar?' (b)\n", 1);
-    typingText(" 'Run away' (r)\n", 1);
-    cin >> choice;
-    choice = tolower(choice);
-    // must add input checking to make sure the user inputs a valid option, if not it will ask them to try again.
-    switch (choice)
-    {
-    case 'b':
-        system("cls");
-        typingText("'Its the big red wooden building in the middle of town'\n'You can't miss it' - Passing Cowboy\n", 5);
-        system("pause");
-        typingText("'I guess I should go check it out' - You\n", 5);
-        cont_clr();
-        break;
-    case 'r':
-        system("cls");
-        typingText("You have chosen to run away\n", 5);
-        cont_clr();
-        // Doill or Jack you can maybe add your sequences here
+    typingText("1) 'Where is the bar?'\n", 1);
+    typingText("2) 'Run away' (r)\n", 1);
 
-        ranAway();
-        break;
-    }
+    do
+    {
+        switch (choice = getch())
+        {
+        case '1':
+            system("cls");
+            typingText("'Its the big red wooden building in the middle of town'\n'You can't miss it' - Passing Cowboy\n", 5);
+            system("pause");
+            typingText("'I guess I should go check it out' - You\n", 5);
+            cont_clr();
+            break;
+        case '2':
+            system("cls");
+            typingText("You have chosen to run away\n", 5);
+            cont_clr();
+            ranAway(); // ADD WHAT HAPPENS WHEN YOU RUN HERE!
+            break;
+        }
+    } while (choice != '1' && choice != '2');
 }
 
 void Narrative::dialogueTwoA()
@@ -224,16 +194,16 @@ void Narrative::dialogueTwoA()
         typingText("You have chosen to go into the bar\n", 5);
         cont_clr();
 
-        pub.pubText();
+        pub.pubText();// DOILL ADD WHAT HAPPENS IN THE BAR HERE!
 
         break;
     }
     case 'b':
         system("cls");
         typingText("You have chosen to go to the sheriff's office\n", 5);
-        // doesnt have to be sherriffs, could be whatever you want it to be, just make sure to change the text in the cout statement above
+// DIOLL U CAN CHANGE THIS TO CHURCH ?
         cont_clr();
-        // Sheriff's office sequence here
+//CHURCH HERE
         break;
     }
 }
@@ -243,6 +213,7 @@ void Narrative::ranAway()
     typingText("You flee into the crowd and disappear before the cowboy can catch up.", 5);
     cout << "\n";
     cont_clr();
+    //GO TO STICKS
 }
 
 void Narrative::DoillSequence()

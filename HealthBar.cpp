@@ -1,5 +1,8 @@
 #include "HealthBar.h"
 
+//unused due to too little time, however ideally it would create a healthbar
+//in fighting scenes such as when enemy overload constructor is called.
+
 HealthBar::HealthBar()
 {
     setHpBarCasStrt('[');

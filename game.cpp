@@ -5,6 +5,7 @@
 #include "narrative.h"
 #include "Player.h"
 #include "Enemy.h"
+#include "headsOrTails.h"
 using namespace std;
 // if you wanna look at the headers for each section
 // look at the name of the .cpp, and find its corresponding .h file,
@@ -38,37 +39,32 @@ void Game::ProcInpts()
     if (currentState == MENU)
     {
         // in the menu if the user types letters instead of numbers
-        int choice = 0;
-        if (!(cin >> choice))
+        char choice;
+        do
         {
-            cin.clear();                                         // reset cin
-            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // clear previous inputs
-            cout << "\nInvalid input: Please choose 1, 2, 3 or 4 " << endl;
-            return; // goes back to the start of the loop
-        }
-
-        switch (choice)
-        {
-        case 1:
-            currentState = Play;
-            break;
-        case 2:
-            currentState = Instructions;
-            break;
-        case 3:
-            currentState = Settings;
-            break;
-        case 4:
-            currentState = Exit;
-            g_isRunning = false;
-            break;
-        case 0:
-            currentState = DEVSKIPPER;
-            break;
-        default: // like an "else" handles all invalid NUMBER inputs.
-            cout << "\nInvalid choice: Please choose 1, 2, 3 or 4";
-            break;
-        }
+            switch (choice = _getch())
+            {
+            case '1':
+                currentState = Play;
+                break;
+            case '2':
+                currentState = Instructions;
+                break;
+            case '3':
+                currentState = Settings;
+                break;
+            case '4':
+                currentState = Exit;
+                g_isRunning = false;
+                break;
+            case '0':
+                currentState = DEVSKIPPER;
+                break;
+            default: // like an "else" handles all invalid NUMBER inputs.
+                cout << "\nInvalid choice: Please choose 1, 2, 3 or 4";
+                break;
+            }
+        } while (choice != '0' && choice != '1' && choice != '2' && choice != '3' && choice != '4');
     }
 }
 
@@ -102,23 +98,27 @@ void Game::Draw()
         cout << "(2) New Game " << endl;
         cout << "(3) Exit" << endl;
         // startAdventure(); // starts the game
-        char picker = _getch();
-        switch (picker)
+        char picker;
+        do
         {
-        case '1':
-            plr.loadCharacter();
-            devSkip(plr);
-            break;
-        case '2':
-            plr.characterCreator();
-            devSkip(plr);
-            break;
-        case '3':
-            g_isRunning = false;
-            break;
-        default:
-            currentState == Play;
-        }
+            switch (picker = _getch())
+            {
+            case '1':
+                plr.loadCharacter(inventory);
+
+                break;
+            case '2':
+                plr.characterCreator();
+
+
+                break;
+            case '3':
+                g_isRunning = false;
+                break;
+            default:
+                currentState == Play;
+            }
+        } while (picker != '1' && picker != '2' && picker != '3');
     }
     else if (currentState == Instructions)
     {
@@ -137,8 +137,8 @@ void Game::Draw()
     else if (currentState == DEVSKIPPER)
     {
         // put place to skip to with developer mode here
-        // creating inv object, lt object,
-        devSkip(plr);
+        Inventory inventory;
+        devSkip(plr, inventory);
     }
 }
 
@@ -147,35 +147,11 @@ void Game::startAdventure()
     std::cout << "Game Started (placeholder)" << endl;
     system("pause");
     system("cls");
-    // // HOME
-    // Place currentPlace = manager.getPlace(0);
-    // currentPlace.displayPlace();
-    // story.homeDialougue();
-
-    // // BAR
-    // currentPlace = manager.getPlace(1);
-    // currentPlace.displayPlace();
-    // story.barDialogue();
-
-    // // SHTICKS
-    // currentPlace = manager.getPlace(2);
-    // currentPlace.displayPlace();
-    // story.shticksDialogue();
-
-    // // CHURCH
-    // currentPlace = manager.getPlace(3);
-    // currentPlace.displayPlace();
-    // story.churchDialogue();
-
-    // // CAVE
-    // currentPlace = manager.getPlace(4);
-    // currentPlace.displayPlace();
-    // story.caveDialogue();
 }
-void Game::devSkip(Player& player)
+void Game::devSkip(Player &player, Inventory &inv)
 {
-    Inventory inv;
     Loot lt;
+
     // calling chest menu with revolver & shotgun
     lt.chest_menu(0, 1, inv);
     system("pause");
@@ -184,7 +160,11 @@ void Game::devSkip(Player& player)
     system("pause");
     system("cls");
     // creating enemy paul with 3hp
-    Enemy nme(30, "Paul", 1, inv, player);
+    // Enemy nme(20, "Paul", 2, inventory, player);
+    // player.saveState(inventory);
+    HeadsOrTails play;
+    play.gamble(inv, player);
+    abort();
 }
 
 Game::Game()
@@ -214,6 +194,7 @@ void Game::Run()
             currentState = MENU;
             continue;
         }
+        
 
         ProcInpts();
     }

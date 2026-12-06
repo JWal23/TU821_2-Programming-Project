@@ -33,8 +33,9 @@ public:
     string getUser(){return userName;}
     
     void characterCreator();
-    void loadCharacter();
+    void loadCharacter(Inventory& inventory);
     void saveState(Inventory& inventory);
+
 };
 
 class GunsNArmour
@@ -73,7 +74,9 @@ public:
     ~Inventory();
     void take(int gunTake, int gOrA);
     GunsNArmour *items[2];
-    GunsNArmour *getItem(int index); 
+    GunsNArmour *getItem(int index);
     int gCtr = 0;
     int aCtr = 0;
+    void changeGCtr(int x){gCtr = x;}
+    void changeACtr(int x){aCtr = x;}
 }; 

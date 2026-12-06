@@ -39,7 +39,7 @@ private:
     void ProcInpts();
     void Update();
     void Draw();
-    void devSkip(Player& player);
+    void devSkip(Player& player, Inventory& inventory);
 
     // starts the game
     void startAdventure(); // controls the progression through the locations

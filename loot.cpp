@@ -64,6 +64,10 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
         if (check_inventory_empty(g, inv))
         {
             inv.take(x, g);
+            if (g == 0)
+                inv.changeGCtr(x);
+            else
+                inv.changeACtr(x);
         }
         else
         {
@@ -81,6 +85,11 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                     nar.typingText("Taking ", 1);
                     nar.typingText(inv.getItem(y)->getName(), 1);
                     inv.take(x, g);
+                    if (g == 0)
+                        inv.changeGCtr(x);
+                    else
+                        inv.changeACtr(x);
+
                     break;
                 case '2':
                     nar.typingText("Keeping your ", 1);
@@ -99,6 +108,10 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
         if (check_inventory_empty(h, inv))
         {
             inv.take(y, h);
+            if (h == 0)
+                inv.changeGCtr(y);
+            else
+                inv.changeACtr(y);
         }
         else
         {
@@ -117,6 +130,11 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                     nar.typingText(inv.getItem(y)->getName(), 1);
 
                     inv.take(y, h);
+                    if (h == 0)
+                        inv.changeGCtr(y);
+                    else
+                        inv.changeACtr(y);
+
                     break;
                 case '2':
                     nar.typingText("Keeping your ", 1);
