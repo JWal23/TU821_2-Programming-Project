@@ -103,8 +103,13 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
                     std::cout << baddyHp;
                     nar.typingText(" hp", 1);
                     nar.cont_clr();
-                    baddysGo(getDifficulty(), inventory, player, armour);
-                    // bad guys turn
+                    if (getBaddyHp() > 0)
+                    {
+                        baddysGo(getDifficulty(), inventory, player, armour);
+                        // bad guys turn
+                    }
+                    else
+                        break;
                 }
                 else
                 {
