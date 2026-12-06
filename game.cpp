@@ -112,12 +112,17 @@ void Game::Draw()
                 {
                 case 1:
                     bar(inventory, plr);
+                    church(inventory, plr);
+                    cave(inventory, plr);
                     break;
                 case 2:
                     shticks(inventory, plr);
+                    church(inventory, plr);
+                    cave(inventory, plr);
                     break;
                 case 3:
                     church(inventory, plr);
+                    cave(inventory, plr);
                     break;
                 case 4:
                     cave(inventory, plr);
