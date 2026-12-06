@@ -89,15 +89,18 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
                     eCtr++;
                 }
                 nar.cont_clr();
-                std::cout << "3, ";
-                Sleep(1000);
-                std::cout << "2, ";
-                Sleep(1000);
-                std::cout << "1, ";
-                Sleep(1000);
-                std::cout << "Begin!";
-                Sleep(1000);
-                system("cls");
+                // std::cout << "3, ";
+                // Sleep(1000);
+                // std::cout << "2, ";
+                // Sleep(1000);
+                // std::cout << "1, ";
+                // Sleep(1000);
+                // std::cout << "Begin!";
+                // Sleep(1000);
+                // system("cls");
+                //encountered error with countown, if a key was input too early, it would
+                //still register an input.
+                
                 amo--;
                 if (bar.initAttkBar())
                 {
