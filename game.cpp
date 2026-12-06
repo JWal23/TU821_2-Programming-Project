@@ -82,7 +82,8 @@ void Game::Draw()
 
     if (currentState == MENU) // DK
     {
-        cout << "****HOUNTY BUNTER****\n\n" << endl;
+        cout << "****HOUNTY BUNTER****\n\n"
+             << endl;
         cout << "****MAIN MENU****" << endl;
         cout << "(1) Play " << endl;
         cout << "(2) Instructions" << endl;
@@ -102,19 +103,47 @@ void Game::Draw()
         switch (picker)
         {
         case '1':
+        {
             // plr.loadCharacter(inventory);
-            devSkip(plr, inventory);
+            Place place;
+            if (plr.loadCharacter(inventory, place))
+            {
+                switch (place.placeCtr)
+                {
+                case 1:
+                    bar(inventory, plr);
+                    break;
+                case 2:
+                    shticks(inventory, plr);
+                    break;
+                case 3:
+                    church(inventory, plr);
+                    break;
+                case 4:
+                    cave(inventory, plr);
+                    break;
+                default:
+                    home(inventory, plr);
+                    break;
+                }
+            }
+            else
+            {
+                currentState = MENU;
+                Draw();
+            }
             break;
+        }
         case '2':
-            //plr.characterCreator();
-           // devSkip(plr);
-            home();
+            plr.characterCreator();
+            // devSkip(plr);
+            home(inventory, plr);
             break;
         case '3':
             g_isRunning = false;
             break;
         default:
-            currentState == Play;
+            currentState = Play;
         }
     }
     else if (currentState == Instructions)
@@ -141,61 +170,67 @@ void Game::Draw()
 
 // GAME FUNCTIONS - THE AREAS -----------------------------------------------------------------------------------------------------------------------------------------------
 // seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes. // DK
-void Game::home()
+void Game::home(Inventory &inv, Player &player)
 {
-    Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
+    Place currentPlace = manager.getPlace(0);
+    currentPlace.placeCtr = 0;
     currentPlace.displayPlace(); // displays place
     // story.homeDialogue(); //  calls places story
 
-    int choice = story.homeDialogue(); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
+    int choice = story.homeDialogue(inv); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
 
-    if(choice == 1)
+    if (choice == 1)
     {
-        bar();
+        bar(inv, player);
     }
     else if (choice == 2)
     {
-        shticks();
+        shticks(inv, player);
     }
-    church(); // they after either going to the bar or the shticks they must go to the church then the cave.
-    cave();
-    
+    church(inv, player); // they after either going to the bar or the shticks they must go to the church then the cave.
+    cave(inv, player);
 }
 
-void Game::bar()
+void Game::bar(Inventory &inv, Player &player)
 {
-    Place currentPlace = manager.getPlace(1); // retrieves place from array. Since currentPlace already exists we dont need to create it again. we replace its content with the next location
-    currentPlace.displayPlace(); // displays place
-    story.barDialogue(); // calls places story   
+    Place currentPlace = manager.getPlace(1);
+    currentPlace.placeCtr = 1;
+    player.saveState(inv, currentPlace);
+    currentPlace.displayPlace();    // displays place
+    story.barDialogue(inv, player); // calls places story
 }
 
-void Game::shticks()
+void Game::shticks(Inventory &inv, Player &player)
 {
-    
     Place currentPlace = manager.getPlace(2);
+    currentPlace.placeCtr = 2;
+    player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
-    story.shticksDialogue();
+    story.shticksDialogue(inv, player);
 }
 
-void Game::church()
+void Game::church(Inventory &inv, Player &player)
 {
     // CHURCH
     Place currentPlace = manager.getPlace(3);
+    currentPlace.placeCtr = 3;
+    player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
-    story.churchDialogue();
+    story.churchDialogue(inv, player);
 }
 
-void Game::cave()
+void Game::cave(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(4);
+    currentPlace.placeCtr = 4;
+    player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
-    story.caveDialogue();
+    story.caveDialogue(inv, player);
 }
-
 
 // RUNNING THE GAME ---------------------------------------------------------------------------------------------------------------------------------------------
 
-void Game::devSkip(Player& player, Inventory& inv)
+void Game::devSkip(Player &player, Inventory &inv)
 {
     Loot lt;
 
@@ -241,7 +276,6 @@ void Game::Run()
             currentState = MENU;
             continue;
         }
-        
 
         ProcInpts();
     }

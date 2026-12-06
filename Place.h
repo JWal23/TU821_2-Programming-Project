@@ -20,8 +20,10 @@ private:
     string PlaceDescription; // stores the description of place
 
 public:
+    int placeCtr;
     Place();                         // default constructor
     Place(string name, string desc); // overloaded constructor:initialises name and description of place
+
     ~Place();                        // destructor
 
     // functions

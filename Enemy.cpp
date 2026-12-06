@@ -146,9 +146,8 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
     // int damageDoer = (rand() % 5) + 1; //old idea, didnt work correct
     if (dif == 1)
         damageToDeal = (rand() % (dif * 2)); // will scale with difficulty (minimum 0 max 2 damage)
-
     else
-        damageToDeal = rand() % ((dif) + 1); // will scale with difficulty (minimum 1 max 10 damage)
+        damageToDeal = rand() % (dif+1) + 1; // will scale with difficulty (minimum 1 max 6 damage)
 
     nar.typingText(getBaddyName(), 1);
     nar.typingText("'s go!\n", 1);

@@ -218,7 +218,6 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
         }
     }
     nar.cont_clr();
-    player.saveState(inventory);
 }
 
 void HeadsOrTails::gnrtHRT()

@@ -2,7 +2,9 @@
 
 #include <iostream>
 #include <conio.h>
+
 #include "tiers.h"
+#include "place.h"
 
 using namespace std;
 
@@ -33,8 +35,8 @@ public:
     string getUser(){return userName;}
     
     void characterCreator();
-    void loadCharacter(Inventory& inventory);
-    void saveState(Inventory& inventory);
+    bool loadCharacter(Inventory& inventory, Place &place);
+    void saveState(Inventory& inventory, Place &place);
 
 };
 

@@ -15,7 +15,7 @@ Inventory::Inventory()
     allGunsNArmour[5] = new GunsNArmour("Leather Jacket", ItemTier::Armour, 0, 0, 2);
     allGunsNArmour[6] = new GunsNArmour("Mysterious Cowboy Hat", ItemTier::Armour, 0, 0, 10); // quite how this hat
     // saves your whole person from taking damage is a mystery
-    allGunsNArmour[7] = new GunsNArmour("Scutter Juice", ItemTier::Gun, 1, 1, 0);
+    allGunsNArmour[7] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0);
     // allGunsNArmour[8] = new GunsNArmour("Nothing", ItemTier::Armour, 0, 0, 0); // dont need
     items[0] = nullptr; // for guns
     items[1] = nullptr; // for armour
@@ -66,15 +66,17 @@ void Player::characterCreator() // make bool
     cout << userName << endl;
 }
 
-void Player::loadCharacter(Inventory &inventory) // should make bool
+bool Player::loadCharacter(Inventory &inventory, Place &place)
 {
     Narrative nar;
+    bool rtn;
     fstream readFile("userInfo.txt", ios::in); // read from file
     if (!readFile.is_open())
     {
         cerr << "User File failed to open\nSave file has been lost or has not been created." << endl;
-        return; // false
+        return false;
     }
+
     string storedUser, storedPass;
     getline(readFile, storedUser);
     getline(readFile, storedPass);
@@ -87,57 +89,71 @@ void Player::loadCharacter(Inventory &inventory) // should make bool
 
     if (userName == storedUser && password == storedPass)
     {
-        cout << "Username and password correct\n";
-        // add getting the location and inventory here (make a function) // guns done
-        // then add go to them [need doill to finish his part first]
+        int savedLoc, savedGun, savedArmour;
 
-        if (readFile >> inventory.gCtr)
+        if (!(readFile >> savedLoc >> savedGun >> savedArmour))
         {
-            if (inventory.gCtr < MAXGARRAY && inventory.gCtr >= 0)
-                if (inventory.getItem(inventory.gCtr)->getTier() == ItemTier::Gun)
-                    inventory.take(inventory.gCtr, 0);
+            cerr << "Saved game data is incomplete." << endl;
+            rtn = false;
         }
-        if (readFile >> inventory.aCtr)
+        else if (savedLoc < 0 || savedLoc > 4 ||
+                 savedGun < 0 || savedGun >= MAXGARRAY ||
+                 inventory.getItem(savedGun)->getTier() != ItemTier::Gun ||
+                 (savedArmour != -1 &&
+                  (savedArmour < 0 || savedArmour >= MAXGARRAY ||
+                   inventory.getItem(savedArmour)->getTier() != ItemTier::Armour)))
         {
-            if (inventory.aCtr < MAXGARRAY && inventory.aCtr >= 0)
-                if (inventory.getItem(inventory.aCtr)->getTier() == ItemTier::Armour)
-                    inventory.take(inventory.aCtr, 1);
+            cerr << "Some saved data is invalid." << endl;
+            rtn = false;
         }
+        else
+        {
+            place.placeCtr = savedLoc;
 
-        // string exampleVar;
-        // readFile >> exampleVar;
-        //"DOILL PUT A STRING VARIABLE HERE TO SAVE THE LOCATION TO IT YOU CAN THEN USE THAT VARIABLE TO"
-        //"CALL THE LOCATION EG goto("exampleVar"), AND exampleVar IS A STRING EG HOUSE!!"
+            inventory.items[0] = nullptr;
+            inventory.items[1] = nullptr;
+            inventory.gCtr = 0;
+            inventory.aCtr = 0;
+
+            if (savedLoc != 0) // Home starts with no equipment
+            {
+                inventory.gCtr = savedGun;
+                inventory.take(savedGun, 0);
+
+                if (savedArmour != -1)
+                {
+                    inventory.aCtr = savedArmour;
+                    inventory.take(savedArmour, 1);
+                }
+            }
+
+            rtn = true;
+        }
     }
     else
     {
         cout << "Incorrect username or password\n";
         system("pause");
         system("cls");
-        loadCharacter(inventory);
+        rtn = false;
     }
 
     readFile.close();
+    return rtn;
 }
 
-void Player::saveState(Inventory &inventory) // make bool
+void Player::saveState(Inventory &inventory, Place &place) // make bool
 {
-    // Validate inventory before opening the file so invalid data won't truncate the save.
     GunsNArmour *gun = inventory.items[0];
-    if (gun == nullptr || inventory.gCtr < 0 
-    || inventory.gCtr >= MAXGARRAY || inventory.getItem(inventory.gCtr) != gun 
-    || gun->getTier() != ItemTier::Gun)
+    if (gun == nullptr || inventory.gCtr < 0 || inventory.gCtr >= MAXGARRAY || inventory.getItem(inventory.gCtr) != gun || gun->getTier() != ItemTier::Gun)
     {
         cerr << "Cannot save: invalid gun in inventory." << endl;
         return;
     }
 
-    // Armour is optional; validate it only when the slot is occupied.
     GunsNArmour *armour = inventory.items[1];
     if (armour != nullptr &&
-        (inventory.aCtr < 0 || inventory.aCtr >= MAXGARRAY 
-        || inventory.getItem(inventory.aCtr) != armour 
-        || armour->getTier() != ItemTier::Armour))
+        (inventory.aCtr < 0 || inventory.aCtr >= MAXGARRAY || inventory.getItem(inventory.aCtr) != armour || armour->getTier() != ItemTier::Armour))
     {
         cerr << "Cannot save: invalid armour in inventory." << endl;
         return;
@@ -147,7 +163,7 @@ void Player::saveState(Inventory &inventory) // make bool
     if (!writeTo.is_open())
     {
         cerr << "User File failed to open" << endl;
-        return; // false
+        return;
     }
 
     Narrative nar;
@@ -162,15 +178,21 @@ void Player::saveState(Inventory &inventory) // make bool
         nar.typingText(armour->getName(), 1);
     }
 
-    //  nar.typingText("\n3) ", 1);
-    //  nar.typingText("DOILL PUT THE LOCATION NAME HERE!", 1);
+    nar.typingText("\n3) ", 1);
+    nar.typingText(place.getPlacename(), 1);
     writeTo << getUser() << endl;
     writeTo << password << endl;
+    writeTo << place.placeCtr << endl;
     writeTo << inventory.gCtr << endl;
     if (armour != nullptr)
+    {
         writeTo << inventory.aCtr << endl;
+    }
+    else
+    {
+        writeTo << -1 << endl; // writes -1 if no armour is saved
+    }
 
-    //  writeTo << "DOILL PUT THE PLACE NAME HERE, YOU SHOULD USE A FUNCTION TO AUTOMATICALLY DETECT WHAT IT IS!" << endl;
 
     writeTo.close();
 }

@@ -45,13 +45,14 @@ private:
     // void startAdventure(); // controls the progression through the locations // DK
 
     // area functions - this will hold each areas dialogue functions and event functions
-    void home();
-    void bar();
-    void shticks();
-    void church();
-    void cave();
+    void home(Inventory& inv, Player& player);
+    void bar(Inventory& inv, Player& player);
+    void shticks(Inventory& inv, Player& player);
+    void church(Inventory& inv, Player& player);
+    void cave(Inventory& inv, Player& player);
 
 public:
+
     Game();
     ~Game();
 
