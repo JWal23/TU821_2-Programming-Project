@@ -346,7 +346,7 @@ void Narrative::intro() // intro sequence of the game, this is the first part of
         cont_clr();
         hasMap = true;
     }
-}
+
 
 int Narrative::minidialogue()
 {
