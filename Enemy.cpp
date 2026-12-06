@@ -51,7 +51,16 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
         nar.typingText(player.getUser(), 1);
         nar.typingText(" is on ", 1);
         cout << player.getHp();
-        nar.typingText(" hp", 1);
+        nar.typingText(" hp\n", 1);
+        if (player.getXtraHp() > 0)
+        {
+            cout << player.getXtraHp();
+            nar.typingText(" armour hp\n", 1);
+        }
+
+        nar.typingText(" and ", 1);
+        cout << amo;
+        nar.typingText(" ammo.", 1);
         nar.cont_clr();
         nar.typingText("What would you like to do?\n1. Shoot \n2. Reload\n3. Dodge", 1);
         // Dodge will probably be changed to use consumable...
