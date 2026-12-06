@@ -89,7 +89,7 @@ string HeadsOrTails::flipAnimate()
     return result;
 }
 
-void HeadsOrTails::gamble(Inventory &inventory, Player &player)
+bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &player)
 // currently assumes there is always a gun, but as of now the player always
 // has one, bar the first scene, but there is no way to not have a gun here
 // so wont bother changing/
@@ -100,6 +100,7 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
     GunsNArmour *winnings;
     GunsNArmour *losersComp;
     GunsNArmour *wager;
+    bool rtn;
     int wNum;
     int lNum;
     int slot;
@@ -117,7 +118,7 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
             switch (choose = _getch())
             {
             case ('1'):
-                wNum = 2;
+                wNum = gNum;
                 lNum = 7;
                 winnings = inventory.getItem(wNum);
                 losersComp = inventory.getItem(lNum);
@@ -126,7 +127,7 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
                 break;
 
             case ('2'):
-                wNum = 6;
+                wNum = aNum;
                 winnings = inventory.getItem(wNum);
                 wager = armour;
                 slot = 1;
@@ -147,7 +148,7 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
             switch (choose = _getch())
             {
             case ('1'):
-                wNum = 2;
+                wNum = gNum;
                 lNum = 7;
                 winnings = inventory.getItem(wNum);
                 losersComp = inventory.getItem(lNum);
@@ -198,6 +199,7 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
             inventory.changeACtr(wNum);
         else
             inventory.changeGCtr(wNum);
+        rtn = true;
     }
     else
     {
@@ -209,15 +211,19 @@ void HeadsOrTails::gamble(Inventory &inventory, Player &player)
             inventory.take(lNum, slot); // would be cool to use weapon instead of wNum, but that requires restructuring
                                         // take function and everything that calls it, so will leave gunTake as an int.
             inventory.changeGCtr(lNum);
+            rtn = false;
         }
         else
         {
             nar.typingText("You lost your ", 1);
             nar.typingText(wager->getName(), 1);
             inventory.items[1] = nullptr; // removing armour
+            rtn = false;
+
         }
     }
     nar.cont_clr();
+    return rtn;
 }
 
 void HeadsOrTails::gnrtHRT()

@@ -45,6 +45,6 @@ private:
 public:
     HeadsOrTails();
     ~HeadsOrTails();
-    void gamble(Inventory &inventory,Player &player);
+    bool gamble(int aNum, int gNum, Inventory &inventory, Player &player);
 
 };

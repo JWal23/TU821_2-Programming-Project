@@ -80,3 +80,9 @@ Places class
 Player class
 
 get rid of inheritance classes thing
+
+
+TODO:
+- Add ostream friend to cout all the info of the gun/armour.
+- stop passing inv and player into so many things
+- 

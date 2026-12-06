@@ -51,10 +51,9 @@ void Narrative::intro(Inventory &inv) // intro sequence of the game, this is the
      update inventory to hold item}
     */
 
-
-        typingText("You stand up and walk over to your storage chest...\n", 5);
-        cout << endl;
-        loot.chest_menu(0, 1, inv);
+    typingText("You stand up and walk over to your storage chest...\n", 5);
+    cout << endl;
+    loot.chest_menu(0, 1, inv);
 }
 
 int Narrative::outside_house()
@@ -210,7 +209,7 @@ void Narrative::investigateOutside(Inventory &inv, Player &player) // bar functi
     cont_clr();
     typingText("'Fine, I'll tell you! \nEverything your looking for is in that old church at the end of town! I swear!'\n", 1);
     cont_clr();
-    chest.chest_menu(10,8,inv);//check player.h at the top to see the loot numbers for the loot
+    chest.chest_menu(10, 8, inv); // check player.h at the top to see the loot numbers for the loot
     typingText("'A church? interesting... I'll go check it out.' - You\n", 1);
     cont_clr();
 }
@@ -219,7 +218,7 @@ void Narrative::gambling(Inventory &inv, Player &player) // bar function
 {
     // Oisin, you can add the gambling sequence here and some dialgoue if you feel like it.
     HeadsOrTails flippy;
-    flippy.gamble(inv, player);
+    flippy.gamble(2, 6, inv, player); // syntax winning gun, winning armour, inv passed, player passed
 }
 
 // SHTICKS DIALOGUE -------------------------------------------------------------------------------------------------------------------------
@@ -295,7 +294,42 @@ void Narrative::churchDialogue(Inventory &inv, Player &player)
         cont_clr();
         typingText("Heading west you begin your journey to Paul.", 1);
         cont_clr();
-        typingText("after many days of trecking through the wasteland you finally reach the cave.", 1);
+        typingText("On the way you meet a travelling merchant\n", 1);
+        typingText("Merchant: 'Hey wanna flip a coin and win a reward?\nTrust me its worth it!'\n", 1);
+        typingText("Would you like to: \n1) Flip a coin with the merchant\n2) Pass on the oppourtunity", 1);
+        char option;
+        do
+        {
+            switch (option = _getch())
+            {
+            case '1':
+            {
+                HeadsOrTails flippy;
+                if (flippy.gamble(11, 9, inv, player))
+                {
+                    typingText("Merchant: Congrats!\nI told you it was worth it!", 1);
+                }
+                else
+                {
+                    typingText("Merchant: Can't win 'em all eh!\n",1);
+                    if(inv.items[1] != nullptr)
+                    {
+                        typingText("Enjoy the",1);
+                        typingText(inv.items[0]->getName(),1);
+                    }
+                }
+                break;
+            }
+            case '2':
+                typingText("Alright then, I bid thee farewell", 1);
+                break;
+            default:
+                typingText("Please enter either 1 or 2", 1);
+                break;
+            }
+            cont_clr();
+        } while (option != '1' && option != '2');
+        typingText("After many days of trecking through the wasteland you finally reach the cave.", 1);
         cont_clr();
         hasMap = false;
         break;
@@ -343,7 +377,7 @@ void Narrative::graveDigging(Inventory &inv, Player &player)
 
     // fight with zombie shmucks!!!
     // if you lose you restart
-    Enemy shmucks(20,"Zombie",3,inv,player);
+    Enemy shmucks(20, "Zombie", 3, inv, player);
     // if you win:
     typingText("After putting the zombie captain to rest, you see the crumbled map on the ground", 1);
     cont_clr();
