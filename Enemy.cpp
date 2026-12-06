@@ -64,7 +64,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
                 system("cls");
                 nar.typingText("You must reload before you can shoot!\nReloading for you and skipping turn.", 1);
                 reload(&amo, strtAmo);
-                //add an if for whether paul is dead or not...
+                // add an if for whether paul is dead or not...
                 baddysGo(getDifficulty(), inventory, player, armour);
                 choice = 2;
             }
@@ -89,10 +89,9 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
                 std::cout << "Begin!";
                 Sleep(1000);
                 system("cls");
-
+                amo--;
                 if (bar.initAttkBar())
                 {
-                    amo--;
                     baddyHp = baddyHp - dmg;
                     if (baddyHp < 0)
                         baddyHp = 0;
@@ -134,7 +133,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     }
 
     // give good loot option
-    nar.typingText("\nCongrats you killed ", 5);
+    nar.typingText("\nCongrats you defeated ", 5);
     std::cout << getBaddyName() << "!" << std::endl;
     return 0;
 }
@@ -147,7 +146,7 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
     if (dif == 1)
         damageToDeal = (rand() % (dif * 2)); // will scale with difficulty (minimum 0 max 2 damage)
     else
-        damageToDeal = rand() % (dif+1) + 1; // will scale with difficulty (minimum 1 max 6 damage)
+        damageToDeal = rand() % (dif + 1) + 1; // will scale with difficulty (minimum 1 max 6 damage)
 
     nar.typingText(getBaddyName(), 1);
     nar.typingText("'s go!\n", 1);

@@ -54,7 +54,7 @@ void Narrative::intro(Inventory &inv) // intro sequence of the game, this is the
 
         typingText("You stand up and walk over to your storage chest...\n", 5);
         cout << endl;
-        loot.chest_menu(0, 2, inv);
+        loot.chest_menu(0, 1, inv);
 }
 
 int Narrative::outside_house()
@@ -204,11 +204,13 @@ void Narrative::investigateOutside(Inventory &inv, Player &player) // bar functi
     // fight sequence:
     Enemy dusty(15, "Dusty", 1, inv, player);
     // end of fight sequence:
+    Loot chest;
 
-    typingText("Dusty roles on the ground in pain\n", 1);
+    typingText("Dusty drops his loot in a panic, and runs way shouting!\n", 1);
     cont_clr();
-    typingText("'Fine, I'll tell you what you want!'\n\n'Everything your looking for is in that old church at the end of town! I swear!'", 1);
+    typingText("'Fine, I'll tell you! \nEverything your looking for is in that old church at the end of town! I swear!'\n", 1);
     cont_clr();
+    chest.chest_menu(10,8,inv);//check player.h at the top to see the loot numbers for the loot
     typingText("'A church? interesting... I'll go check it out.' - You\n", 1);
     cont_clr();
 }

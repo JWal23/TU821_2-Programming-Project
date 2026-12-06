@@ -3,7 +3,7 @@
 #include "Player.h"
 #include "narrative.h"
 
-const int MAXGARRAY = 8; // number can change idk how many guns we will need.
+const int MAXGARRAY = 12; // number can change idk how many guns we will need.
 Inventory::Inventory()
 {
     allGunsNArmour = new GunsNArmour *[MAXGARRAY];
@@ -16,6 +16,9 @@ Inventory::Inventory()
     allGunsNArmour[6] = new GunsNArmour("Mysterious Cowboy Hat", ItemTier::Armour, 0, 0, 10); // quite how this hat
     // saves your whole person from taking damage is a mystery
     allGunsNArmour[7] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0);
+    allGunsNArmour[8] = new GunsNArmour("Cowboy Boots", ItemTier::Armour, 0, 0, 5);
+    allGunsNArmour[9] = new GunsNArmour("Buckskin Coat", ItemTier::Armour, 0 ,0, 15);
+    allGunsNArmour[10] = new GunsNArmour("Lever-Action Rifle", ItemTier::Gun,  7, 1, 0);
     // allGunsNArmour[8] = new GunsNArmour("Nothing", ItemTier::Armour, 0, 0, 0); // dont need
     items[0] = nullptr; // for guns
     items[1] = nullptr; // for armour
@@ -178,12 +181,13 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
         nar.typingText(armour->getName(), 1);
     }
 
-    nar.typingText("\n3) ", 1);
+    nar.typingText("\nLocation: ", 1);
     nar.typingText(place.getPlacename(), 1);
     writeTo << getUser() << endl;
     writeTo << password << endl;
     writeTo << place.placeCtr << endl;
     writeTo << inventory.gCtr << endl;
+    cout << "\n\n";
     if (armour != nullptr)
     {
         writeTo << inventory.aCtr << endl;
@@ -193,6 +197,7 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
         writeTo << -1 << endl; // writes -1 if no armour is saved
     }
 
-
     writeTo.close();
+    system("pause");
+    system("cls");
 }

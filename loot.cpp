@@ -34,7 +34,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
     int g = 0; // for checking what type of item it is
     int h = 0; // checking same as above, for second input weapon
                // if we add consumables, repeat the if below for
-               //  ItemTier::Consumable; eg... else {g = 2} // else {h = 2}
+               // ItemTier::Consumable; eg... else {g = 2} // else {h = 2}
     if (inv.getItem(x)->getTier() == ItemTier::Gun)
         g = 0;
     else if (inv.getItem(x)->getTier() == ItemTier::Armour)
