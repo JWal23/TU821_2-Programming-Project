@@ -202,7 +202,7 @@ void Narrative::investigateOutside(Inventory &inv, Player &player) // bar functi
     cont_clr();
 
     // fight sequence:
-    Enemy dusty(15, "Dusty", 1, inv, player);
+    Enemy dusty(10, "Dusty", 1, inv, player);
     // end of fight sequence:
     Loot chest;
 
@@ -343,7 +343,7 @@ void Narrative::graveDigging(Inventory &inv, Player &player)
 
     // fight with zombie shmucks!!!
     // if you lose you restart
-
+    Enemy shmucks(20,"Zombie",3,inv,player);
     // if you win:
     typingText("After putting the zombie captain to rest, you see the crumbled map on the ground", 1);
     cont_clr();
@@ -416,7 +416,7 @@ void Narrative::riddle(Inventory &inv, Player &player)
     int const MAX_ATTEMPTS = 3;
     for (int i = 1; i <= MAX_ATTEMPTS; i++)
     {
-        typingText("\nEnter you answer:", 1);
+        typingText("\nEnter you answer: \n", 1);
         cin >> ans;
 
         if (ans == "footsteps")
