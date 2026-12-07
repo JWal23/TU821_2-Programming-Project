@@ -145,7 +145,7 @@ void Shootout::shootoutGame()
         {
             _getch();
             std::cout << "Too early. Try again" << std::endl;
-            return
+            return;
         }
     }
 

@@ -2,9 +2,13 @@
 
 #include <iostream>
 #include <conio.h>
+
 #include "tiers.h"
+#include "place.h"
 
 using namespace std;
+
+const int MAXGARRAY = 16; // number can change idk how many guns we will need.
 
 class Inventory;
 
@@ -19,7 +23,6 @@ private:
     int xtraHp;
 
 public:
-    
     Player();
     ~Player();
 
@@ -30,12 +33,11 @@ public:
     void setXtraHp(int xtr) { xtraHp = xtr; }
     void addXtraHp(int xtr) { xtraHp += xtr; } // unused in final version
 
-    string getUser(){return userName;}
-    
-    void characterCreator();
-    void loadCharacter(Inventory& inventory);
-    void saveState(Inventory& inventory);
+    string getUser() { return userName; }
 
+    void characterCreator();
+    bool loadCharacter(Inventory &inventory, Place &place);
+    void saveState(Inventory &inventory, Place &place);
 };
 
 class GunsNArmour
@@ -60,13 +62,14 @@ public:
     int getAmmo() { return ammo; }
     int getBonusHp() { return bonusHp; }
     string getName() { return gunName; }
-    ItemTier getTier() {return tier;}
+    ItemTier getTier() { return tier; }
+    friend ostream &operator<<(ostream &, GunsNArmour &);
 };
 
 class Inventory
 {
 private:
-    GunsNArmour **allGunsNArmour;
+    GunsNArmour *allGunsNArmour[MAXGARRAY];
     int counter;
 
 public:
@@ -75,8 +78,8 @@ public:
     void take(int gunTake, int gOrA);
     GunsNArmour *items[2];
     GunsNArmour *getItem(int index);
-    int gCtr = 0;
-    int aCtr = 0;
-    void changeGCtr(int x){gCtr = x;}
-    void changeACtr(int x){aCtr = x;}
-}; 
+    int gCtr = -1;
+    int aCtr = -1;
+    void changeGCtr(int x) { gCtr = x; }
+    void changeACtr(int x) { aCtr = x; }
+};

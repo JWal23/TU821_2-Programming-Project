@@ -6,7 +6,6 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "headsOrTails.h"
-#include "Shootout.h"
 using namespace std;
 // if you wanna look at the headers for each section
 // look at the name of the .cpp, and find its corresponding .h file,
@@ -61,8 +60,8 @@ void Game::ProcInpts()
             case '0':
                 currentState = DEVSKIPPER;
                 break;
-            default: // like an "else" handles all invalid NUMBER inputs.
-                cout << "\nInvalid choice: Please choose 1, 2, 3 or 4";
+            default:
+                cout << "\nInvalid choice. Please choose 1, 2, 3, or 4.\n";
                 break;
             }
         } while (choice != '0' && choice != '1' && choice != '2' && choice != '3' && choice != '4');
@@ -83,12 +82,12 @@ void Game::Draw()
 
     if (currentState == MENU) // DK
     {
-        cout << "****HOUNTY BUNTER****\n\n" << endl;
+        cout << "****HOUNTY BUNTER****\n\n";
         cout << "****MAIN MENU****" << endl;
-        cout << "(1) Play " << endl;
-        cout << "(2) Instructions" << endl;
-        cout << "(3) Settings" << endl;
-        cout << "(4) Exit" << endl;
+        cout << "(1) Play\n"
+             << "(2) Instructions\n"
+             << "(3) Settings\n"
+             << "(4) Exit\n";
         // use 0 to skip to a developer part
     }
     else if (currentState == Play) // once character selected??
@@ -96,40 +95,73 @@ void Game::Draw()
         Inventory inventory;
         Narrative narrate;
         cout << "****PLAY****" << endl;
-        cout << "(1) Continue Game " << endl;
-        cout << "(2) New Game " << endl;
-        cout << "(3) Exit" << endl;
+        cout << "(1) Continue Game\n"
+             << "(2) New Game\n"
+             << "(3) Exit\n";
         char picker = _getch();
         switch (picker)
         {
         case '1':
+        {
             // plr.loadCharacter(inventory);
-            devSkip(plr, inventory);
+            Place place;
+            if (plr.loadCharacter(inventory, place))
+            {
+                switch (place.placeCtr)
+                {
+                case 1:
+                    bar(inventory, plr);
+                    church(inventory, plr);
+                    cave(inventory, plr);
+                    break;
+                case 2:
+                    shticks(inventory, plr);
+                    church(inventory, plr);
+                    cave(inventory, plr);
+                    break;
+                case 3:
+                    church(inventory, plr);
+                    cave(inventory, plr);
+                    break;
+                case 4:
+                    cave(inventory, plr);
+                    break;
+                default:
+                    home(inventory, plr);
+                    break;
+                }
+            }
+            else
+            {
+                currentState = MENU;
+                Draw();
+            }
             break;
+        }
         case '2':
-            //plr.characterCreator();
-           // devSkip(plr);
-            home();
+            plr.characterCreator();
+            // devSkip(plr);
+            home(inventory, plr);
             break;
         case '3':
             g_isRunning = false;
             break;
         default:
-            currentState == Play;
+            currentState = Play;
         }
     }
     else if (currentState == Instructions)
     {
         cout << "****INSTRUCTIONS****" << endl;
-        cout << "This is a text based adventure game where you are given different options to choose from." << endl;
-        cout << "Press the key thats presented beside the option you want to chose and press Enter to proceed. " << endl;
-        cout << "To return to main menu, press any key and Enter. " << endl;
+        cout << "This is a text-based adventure game where you choose from a range of options." << endl;
+        cout << "Press the number key beside your choice. You do not need to press Enter." << endl;
+        cout << "To return to the main menu, press any key, then press Enter." << endl;
         // placeholder
     }
     else if (currentState == Settings)
     {
         cout << "Settings are not available yet." << endl;
-        cout << "Press any key and Enter to return to the menu." << endl;
+        cout << "Press any key, then press Enter, to return to the menu." << endl;
         // placeholder
     }
     else if (currentState == DEVSKIPPER)
@@ -142,77 +174,83 @@ void Game::Draw()
 
 // GAME FUNCTIONS - THE AREAS -----------------------------------------------------------------------------------------------------------------------------------------------
 // seperated startAdventure into 5 seperate functions. So in each dialogue phase, these functions are called which dictate where the game goes. // DK
-void Game::home()
+void Game::home(Inventory &inv, Player &player)
 {
-    Place currentPlace = manager.getPlace(0); // creates variable (currentPlace) and calls manager.getPlace(0) to retrieve the first locatio (Home) from the array
+    Place currentPlace = manager.getPlace(0);
+    currentPlace.placeCtr = 0;
     currentPlace.displayPlace(); // displays place
     // story.homeDialogue(); //  calls places story
 
-    int choice = story.homeDialogue(); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
+    int choice = story.homeDialogue(inv, player); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
 
-    if(choice == 1)
+    if (choice == 1)
     {
-        bar();
+        bar(inv, player);
     }
     else if (choice == 2)
     {
-        shticks();
+        shticks(inv, player);
     }
-    church(); // they after either going to the bar or the shticks they must go to the church then the cave.
-    cave();
-    
+    church(inv, player); // they after either going to the bar or the shticks they must go to the church then the cave.
+    cave(inv, player);
 }
 
-void Game::bar()
+void Game::bar(Inventory &inv, Player &player)
 {
-    Place currentPlace = manager.getPlace(1); // retrieves place from array. Since currentPlace already exists we dont need to create it again. we replace its content with the next location
-    currentPlace.displayPlace(); // displays place
-    story.barDialogue(); // calls places story   
+    Place currentPlace = manager.getPlace(1);
+    currentPlace.placeCtr = 1;
+    player.saveState(inv, currentPlace);
+    currentPlace.displayPlace();    // displays place
+    story.barDialogue(inv, player); // calls places story
 }
 
-void Game::shticks()
+void Game::shticks(Inventory &inv, Player &player)
 {
-    
     Place currentPlace = manager.getPlace(2);
+    currentPlace.placeCtr = 2;
+    player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
-    story.shticksDialogue();
+    story.shticksDialogue(inv, player);
 }
 
-void Game::church()
+void Game::church(Inventory &inv, Player &player)
 {
     // CHURCH
     Place currentPlace = manager.getPlace(3);
+    currentPlace.placeCtr = 3;
+    player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
-    story.churchDialogue();
+    story.churchDialogue(inv, player);
 }
 
-void Game::cave()
+void Game::cave(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(4);
+    currentPlace.placeCtr = 4;
+    player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
-    story.caveDialogue();
+    story.caveDialogue(inv, player);
 }
-
 
 // RUNNING THE GAME ---------------------------------------------------------------------------------------------------------------------------------------------
 
 void Game::devSkip(Player& player, Inventory& inv)
-{ 
+{
     Loot lt;
 
     // calling chest menu with revolver & shotgun
-    lt.chest_menu(0, 1, inv);
+    lt.chest_menu(2, 3, inv); //revolver, double-barrel shotgun
     system("pause");
     system("cls");
-    lt.chest_menu(5, 6, inv);
+    lt.chest_menu(10, 11, inv); //leather jacket, cowboy boots
     system("pause");
     system("cls");
     // creating enemy paul with 3hp
     // Enemy nme(20, "Paul", 2, inventory, player);
     // player.saveState(inventory);
-    HeadsOrTails play;
-    play.gamble(inv, player);
-    abort();
+    //HeadsOrTails play;
+    //play.gamble(inv, player); // check with oisin whats needed here
+
 }
 
 Game::Game()
@@ -242,7 +280,6 @@ void Game::Run()
             currentState = MENU;
             continue;
         }
-        
 
         ProcInpts();
     }

@@ -7,13 +7,6 @@ PlaceManager::PlaceManager()
 PlaceManager::~PlaceManager()
 {
 }
-// Places place[5] = {home, bar, church, shticks, cave};
-// FILESYO(place[5])
-// FILESload(places[0])
-// if (fliesload(places[0]))
-//  {
-//       DO HOME STUFF
-//  }
 
 // assigns a location to each position in the array
 void PlaceManager::createPlaces()
