@@ -41,9 +41,6 @@ private:
     void Draw();
     void devSkip(Player& player, Inventory& inventory);
 
-    // starts the game
-    // void startAdventure(); // controls the progression through the locations // DK
-
     // area functions - this will hold each areas dialogue functions and event functions
     void home(Inventory& inv, Player& player);
     void bar(Inventory& inv, Player& player);

@@ -110,7 +110,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     {
         do
         {
-            nar.typingText("Please select which item you would like to wager\n1) ", 1);
+            nar.typingText("Please select which item you would like to wager\n\n1) ", 1);
             nar.typingText(gun->getName(), 1);
             nar.typingText("\n2) ", 1);
             nar.typingText(armour->getName(), 1);
@@ -143,7 +143,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     {
         do
         {
-            nar.typingText("Please select which item you would like to wager\n1) ", 1);
+            nar.typingText("Please select which item you would like to wager\n\n1) ", 1);
             nar.typingText(gun->getName(), 1);
             switch (choose = _getch())
             {
@@ -162,7 +162,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
             }
         } while (choose != '1');
     }
-    nar.typingText("Wagering ", 1);
+    nar.typingText("\n\nWagering\n", 1);
     nar.typingText(wager->getName(), 1);
     cout << "\n";
 

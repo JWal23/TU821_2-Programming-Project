@@ -15,8 +15,7 @@ Place::Place(string name, string desc)
 
 void Place::displayPlace() // displays name and desc
 {
-    cout << "You have entered: " << PlaceName << endl;
-    cout << PlaceDescription << endl;
+    cout << "You have entered: " << PlaceName << " - " << PlaceDescription << endl;
 }
 
 string Place::getPlacename() // returns place name

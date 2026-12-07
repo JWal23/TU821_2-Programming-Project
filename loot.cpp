@@ -72,7 +72,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
             }
             else
             {
-                nar.typingText("You already have a ", 1);
+                nar.typingText("\nYou already have a ", 1);
                 nar.typingText(inv.items[g]->getName(), 1);
                 nar.typingText(" in your inventory, would you like to swap it for ", 1);
                 nar.typingText(inv.getItem(x)->getName(), 1);
@@ -83,7 +83,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                     switch (pick = _getch())
                     {
                     case '1':
-                        nar.typingText("Taking ", 1);
+                        nar.typingText("\n\nTaking ", 1);
                         nar.typingText(inv.getItem(y)->getName(), 1);
                         inv.take(x, g);
                         if (g == 0)
@@ -93,11 +93,11 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
 
                         break;
                     case '2':
-                        nar.typingText("Keeping your ", 1);
+                        nar.typingText("\n\nKeeping your ", 1);
                         nar.typingText(inv.items[g]->getName(), 1);
                         break;
                     default:
-                        nar.typingText("Please enter either 1, or 2", 1);
+                        nar.typingText("\n\nPlease enter either 1, or 2", 1);
                         nar.cont_clr();
                         break;
                     }
@@ -128,7 +128,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                     switch (pick = _getch())
                     {
                     case '1':
-                        nar.typingText("Taking ", 1);
+                        nar.typingText("\n\nTaking ", 1);
                         nar.typingText(inv.getItem(y)->getName(), 1);
 
                         inv.take(y, h);
@@ -139,11 +139,11 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
 
                         break;
                     case '2':
-                        nar.typingText("Keeping your ", 1);
+                        nar.typingText("\n\nKeeping your ", 1);
                         nar.typingText(inv.items[h]->getName(), 1);
                         break;
                     default:
-                        nar.typingText("Please enter either 1, or 2", 1);
+                        nar.typingText("\n\nPlease enter either 1, or 2", 1);
                         nar.cont_clr();
                         break;
                     }
@@ -152,7 +152,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
             break;
 
         default:
-            nar.typingText("Please enter either 1, or 2", 1);
+            nar.typingText("\n\n Please enter either 1, or 2", 1);
             nar.cont_clr();
             break;
         } 

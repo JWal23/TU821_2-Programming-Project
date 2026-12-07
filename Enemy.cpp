@@ -20,7 +20,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     int dmg = 0;
     system("cls");
 
-    nar.typingText("Entering Bossfight!\nKill ", 1);
+    nar.typingText("Entering fight!\n\nDefeat ", 1);
     nar.typingText(getBaddyName(), 1);
     nar.typingText("!\n", 1);
     nar.typingText("They have ", 1);
@@ -51,7 +51,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
         nar.typingText(player.getUser(), 1);
         nar.typingText(" is on ", 1);
         cout << player.getHp();
-        nar.typingText(" hp\n", 1);
+        nar.typingText(" hp", 1);
         if (player.getXtraHp() > 0)
         {
             cout << player.getXtraHp();

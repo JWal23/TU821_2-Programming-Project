@@ -182,7 +182,7 @@ void Game::home(Inventory &inv, Player &player)
     currentPlace.displayPlace(); // displays place
     // story.homeDialogue(); //  calls places story
 
-    int choice = story.homeDialogue(inv); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
+    int choice = story.homeDialogue(inv, player); // if the choice is the 1st in miniDialogue. you go to the bar. if its 2, you go to the shticks.
 
     if (choice == 1)
     {
@@ -249,8 +249,8 @@ void Game::devSkip(Player &player, Inventory &inv)
     // creating enemy paul with 3hp
     // Enemy nme(20, "Paul", 2, inventory, player);
     // player.saveState(inventory);
-    HeadsOrTails play;
-    play.gamble(inv, player);
+    //HeadsOrTails play;
+    //play.gamble(inv, player); // check with oisin whats needed here
 
 }
 
