@@ -69,9 +69,9 @@ int Narrative::outside_house(Inventory &inv, Player &player)
     typingText("(1) Ask\n(2) Run\n", 1);
     while(true)
     {
-        cin >> choice;
-        choice = tolower(choice);
-        switch (choice)
+        // cin >> choice;
+        // choice = tolower(choice);
+        switch (choice = _getch())
         {
         case '1':
             system("cls");
@@ -99,9 +99,9 @@ int Narrative::minidialogue()
     typingText("(2) 'Run away'\n", 1);
     while(true)
     {
-        cin >> choice;
-        choice = tolower(choice);
-        switch (choice)
+        // cin >> choice;
+        // choice = tolower(choice);
+        switch (choice = _getch())
         {
         case '1':
             system("cls");
@@ -245,7 +245,7 @@ void Narrative::churchDialogue(Inventory &inv, Player &player)
     do
     {
         cin >> input;
-        switch (input)
+        switch (input = _getch())
         {
         case '1':
             system("cls");
@@ -286,8 +286,7 @@ void Narrative::churchDialogue(Inventory &inv, Player &player)
     char choice;
     do
     {
-        cin >> choice;
-        switch (choice)
+        switch (choice = getch())
         {
         case '1':
             graveDigging(inv, player);

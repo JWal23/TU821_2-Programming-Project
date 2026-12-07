@@ -83,8 +83,8 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                     switch (pick = _getch())
                     {
                     case '1':
-                        nar.typingText("\n\nTaking ", 1);
-                        nar.typingText(inv.getItem(y)->getName(), 1);
+                        // nar.typingText("\n\nTaking ", 1);
+                        // nar.typingText(inv.getItem(x)->getName(), 1);
                         inv.take(x, g);
                         if (g == 0)
                             inv.changeGCtr(x);
@@ -128,8 +128,8 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                     switch (pick = _getch())
                     {
                     case '1':
-                        nar.typingText("\n\nTaking ", 1);
-                        nar.typingText(inv.getItem(y)->getName(), 1);
+                        // nar.typingText("\n\nTaking ", 1);
+                        // nar.typingText(inv.getItem(y)->getName(), 1);
 
                         inv.take(y, h);
                         if (h == 0)
