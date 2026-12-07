@@ -67,7 +67,7 @@ int Narrative::outside_house(Inventory &inv, Player &player)
     typingText("DIALOGUE OPTION:\n", 1);
     typingText("Would you like to ask them what's going on, or run away?\n", 1);
     typingText("(1) Ask\n(2) Run\n", 1);
-    do
+    while(true)
     {
         cin >> choice;
         choice = tolower(choice);
@@ -87,7 +87,7 @@ int Narrative::outside_house(Inventory &inv, Player &player)
             cont_clr();
         }
 
-    } while(choice != '1' && choice != '2');
+    } 
 }
 
 int Narrative::minidialogue()
@@ -97,7 +97,7 @@ int Narrative::minidialogue()
     typingText("DIALOGUE OPTION:\n", 1);
     typingText("(1) 'Where is the bar?'\n", 1);
     typingText("(2) 'Run away'\n", 1);
-    do
+    while(true)
     {
         cin >> choice;
         choice = tolower(choice);
@@ -120,8 +120,7 @@ int Narrative::minidialogue()
             cout << " invalid input: try again.\n";
             cont_clr();
         }
-    }  while (choice != '1' && choice != '2');
-    
+    }
 }
 
 // BAR DIALOGUE -------------------------------------------------------------------------------------------------------------------------------
