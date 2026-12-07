@@ -240,10 +240,10 @@ void Game::devSkip(Player &player, Inventory &inv)
     Loot lt;
 
     // calling chest menu with revolver & shotgun
-    lt.chest_menu(0, 1, inv);
+    lt.chest_menu(2, 3, inv); //revolver, double-barrel shotgun
     system("pause");
     system("cls");
-    lt.chest_menu(5, 6, inv);
+    lt.chest_menu(10, 11, inv); //leather jacket, cowboy boots
     system("pause");
     system("cls");
     // creating enemy paul with 3hp

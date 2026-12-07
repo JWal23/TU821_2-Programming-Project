@@ -25,7 +25,7 @@ bool Loot::check_inventory_empty(short x, Inventory &inv)
     return false;
 }
 
-void Loot::chest_menu(short x, short y, Inventory &inv)
+void Loot::chest_menu(short x, short y, Inventory &inv) 
 // pass in any int for x and y depending on what gun or armour
 // you need (look at default Inventory Constructor), and put inv in
 //... syntax: object.chest_meu(0,5,inv);
@@ -59,7 +59,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
     char choice;
     do
     {
-        switch (choice= _getch())
+        switch (choice= _getch()) 
         {
         case '1': // taking option x
             if (check_inventory_empty(g, inv))

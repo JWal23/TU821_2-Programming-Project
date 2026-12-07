@@ -39,7 +39,7 @@ void Narrative::intro(Inventory &inv) // intro sequence of the game, this is the
     cont_clr();
     typingText("You stand up and walk over to your storage chest...\n\n", 1);
     cout << endl;
-    loot.chest_menu(0, 1, inv);
+    loot.chest_menu(1, 2, inv); //pocket derringer, revolver
 }
 
 int Narrative::outside_house(Inventory &inv, Player &player)
@@ -57,7 +57,7 @@ int Narrative::outside_house(Inventory &inv, Player &player)
     Loot chest;
 
     cont_clr();
-    chest.chest_menu(4, 5, inv); // loot choice
+    chest.chest_menu(1, 10, inv); //pocket derringer, leather jacket
     cont_clr();
     typingText("You see a small town in the distance, you walk towards it\n", 1);
     cont_clr();
@@ -81,7 +81,7 @@ int Narrative::outside_house(Inventory &inv, Player &player)
             typingText("You have chosen to run away\n", 1);
             cont_clr();
             ranAway();
-            return 2; ////
+            return 2;
         default:
             cout << "\nInvalid input\n.";
             cont_clr();
@@ -208,7 +208,7 @@ void Narrative::investigateOutside(Inventory &inv, Player &player) // bar functi
     cont_clr();
     typingText("'Fine, I'll tell you! \nEverything your looking for is in that old church at the end of town! I swear!'\n", 1);
     cont_clr();
-    chest.chest_menu(10, 8, inv); // check player.h at the top to see the loot numbers for the loot
+    chest.chest_menu(2, 11, inv); //revolver, cowboy boots
     typingText("'A church? interesting... I'll go check it out.' - You\n", 1);
     cont_clr();
 }
@@ -217,7 +217,7 @@ void Narrative::gambling(Inventory &inv, Player &player) // bar function
 {
     // gambling - heads or tails function
     HeadsOrTails flippy;
-    flippy.gamble(2, 6, inv, player); // syntax winning gun, winning armour, inv passed, player passed
+    flippy.gamble(12, 7, inv, player); //mysterious cowboy hat, platinum deagle
 }
 
 // SHTICKS DIALOGUE -------------------------------------------------------------------------------------------------------------------------
@@ -308,7 +308,7 @@ void Narrative::churchDialogue(Inventory &inv, Player &player)
                 case '1':
                 {
                     HeadsOrTails flippy;
-                    if (flippy.gamble(11, 9, inv, player))
+                    if (flippy.gamble(13, 8, inv, player)) //buckskin coat, smith and wessen 642
                     {
                         typingText("Merchant: Congrats!\nI told you it was worth it!", 1);
                     }
@@ -366,7 +366,7 @@ void Narrative::unlockTheVault(Inventory &inv, Player &player)
         
         Enemy warden(20, "Church Warden", 1, inv, player);
         Loot chest;
-        chest.chest_menu(11,6,inv);
+        chest.chest_menu(3, 12, inv); //double-barrel shotgun, mysterious cowboy hat
         cont_clr();
     }
 }
@@ -388,7 +388,7 @@ void Narrative::graveDigging(Inventory &inv, Player &player)
     // fight with zombie shmucks!!!
     Enemy shmucks(20, "Zombie", 3, inv, player);
     Loot chest;
-    chest.chest_menu(2,9,inv);
+    chest.chest_menu(5, 13, inv); //winchester repeater, buckskin coat
 
     typingText("After putting the zombie captain to rest, you see the crumbled map on the ground", 1);
     cont_clr();
@@ -425,6 +425,8 @@ void Narrative::normalRoute(Inventory &inv, Player &player)
     cont_clr();
     // 2-3 fights to make it paul? or however many you want
     Enemy goon1(20, "Goon", 2, inv, player);
+    Loot chest;
+    chest.chest_menu(4, 13, inv); //lever-action rifle, buckskin coat
     // dialogue
 
     // jacks fight here
@@ -486,6 +488,8 @@ void Narrative::riddle(Inventory &inv, Player &player)
         cont_clr();
         // fight the troll
         Enemy troll(30, "Troll", 3, inv, player);
+        Loot chest;
+        chest.chest_menu(6, 13, inv); //ak-47, buckskin coat
 
         // if you win then go to paul
         typingText("You have defeated the troll. You may proceed through the tunnel...", 1);
@@ -505,6 +509,8 @@ void Narrative::bossFight(Inventory &inv, Player &player)
 
     // fight paul
     Enemy paul(50, "Paul", 4, inv, player);
+    Loot chest;
+    chest.chest_menu(9, 13, inv); //holy bible, buckskin coat
     typingText("*******CONGRATULATIONS*********\n\n", 1);
     typingText("You have beaten Paul and ended his tiereny!", 1);
     cont_clr();

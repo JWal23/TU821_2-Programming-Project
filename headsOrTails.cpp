@@ -119,7 +119,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
             {
             case ('1'):
                 wNum = gNum;
-                lNum = 7;
+                lNum = 0;
                 winnings = inventory.getItem(wNum);
                 losersComp = inventory.getItem(lNum);
                 wager = gun;
@@ -149,7 +149,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
             {
             case ('1'):
                 wNum = gNum;
-                lNum = 7;
+                lNum = 0;
                 winnings = inventory.getItem(wNum);
                 losersComp = inventory.getItem(lNum);
                 wager = gun;
@@ -164,8 +164,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     }
     nar.typingText("\n\nWagering\n", 1);
     nar.typingText(wager->getName(), 1);
-    cout << "\n";
-
+    nar.cont_clr();
     std::cout << "Pick: \n(1)Heads\n(2)Tails\n";
     char key;
     do

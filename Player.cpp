@@ -3,23 +3,27 @@
 #include "Player.h"
 #include "narrative.h"
 
-const int MAXGARRAY = 12; // number can change idk how many guns we will need.
+const int MAXGARRAY = 14; // number can change idk how many guns we will need.
 Inventory::Inventory()
 {
     allGunsNArmour = new GunsNArmour *[MAXGARRAY];
-    allGunsNArmour[0] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0); // name, gun or armour, damage, ammo, extrahp.
-    allGunsNArmour[1] = new GunsNArmour("Double-Barrel Shotgun", ItemTier::Gun, 5, 2, 0);
-    allGunsNArmour[2] = new GunsNArmour("Platinum Deagle", ItemTier::Gun, 8, 7, 0);
-    allGunsNArmour[3] = new GunsNArmour("Holy Bible", ItemTier::Gun, 100, 100, 0);
-    allGunsNArmour[4] = new GunsNArmour("AK-47", ItemTier::Gun, 6, 30, 0);
-    allGunsNArmour[5] = new GunsNArmour("Leather Jacket", ItemTier::Armour, 0, 0, 2);
-    allGunsNArmour[6] = new GunsNArmour("Mysterious Cowboy Hat", ItemTier::Armour, 0, 0, 10); // quite how this hat
+    //guns
+    allGunsNArmour[0] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0); // name, gun or armour, damage, ammo, extrahp.
+    allGunsNArmour[1] = new GunsNArmour("Pocket Derringer", ItemTier::Gun, 2, 5, 0);
+    allGunsNArmour[2] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0);
+    allGunsNArmour[3] = new GunsNArmour("Double-Barrel Shotgun", ItemTier::Gun, 5, 2, 0);
+    allGunsNArmour[4] = new GunsNArmour("Lever-Action Rifle", ItemTier::Gun, 7, 1, 0);
+    allGunsNArmour[5] = new GunsNArmour("Winchester Repeater", ItemTier::Gun, 5, 5, 0);
+    allGunsNArmour[6] = new GunsNArmour("AK-47", ItemTier::Gun, 6, 30, 0);
+    allGunsNArmour[7] = new GunsNArmour("Platinum Deagle", ItemTier::Gun, 8, 7, 0);
+    allGunsNArmour[8] = new GunsNArmour("Smith and Wessen 642", ItemTier::Gun, 10, 5, 0);
+    allGunsNArmour[9] = new GunsNArmour("Holy Bible", ItemTier::Gun, 100, 100, 0);
+    //armour
+    allGunsNArmour[10] = new GunsNArmour("Leather Jacket", ItemTier::Armour, 0, 0, 2);
+    allGunsNArmour[11] = new GunsNArmour("Cowboy Boots", ItemTier::Armour, 0, 0, 5);
+    allGunsNArmour[12] = new GunsNArmour("Mysterious Cowboy Hat", ItemTier::Armour, 0, 0, 10); // quite how this hat
     // saves your whole person from taking damage is a mystery
-    allGunsNArmour[7] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0);
-    allGunsNArmour[8] = new GunsNArmour("Cowboy Boots", ItemTier::Armour, 0, 0, 5);
-    allGunsNArmour[9] = new GunsNArmour("Buckskin Coat", ItemTier::Armour, 0 ,0, 15);
-    allGunsNArmour[10] = new GunsNArmour("Lever-Action Rifle", ItemTier::Gun,  7, 1, 0);
-    allGunsNArmour[11] = new GunsNArmour("Smith and Wessen 642", ItemTier::Gun,  10, 5, 0);
+    allGunsNArmour[13] = new GunsNArmour("Buckskin Coat", ItemTier::Armour, 0, 0, 15);
     
     // allGunsNArmour[8] = new GunsNArmour("Nothing", ItemTier::Armour, 0, 0, 0); // dont need
     items[0] = nullptr; // for guns
@@ -48,7 +52,7 @@ GunsNArmour *Inventory::getItem(int index)
 
 Player::Player()
 {
-    setHp(3);
+    setHp(5);
     setXtraHp(0);
 }
 
