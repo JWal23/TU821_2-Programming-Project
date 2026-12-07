@@ -20,12 +20,11 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     int dmg = 0;
     system("cls");
 
-    nar.typingText("Entering fight!\n\nDefeat ", 1);
+    nar.typingText("Entering the fight!\nDefeat ", 1);
     nar.typingText(getBaddyName(), 1);
-    nar.typingText("!\n", 1);
-    nar.typingText("They have ", 1);
+    nar.typingText("!\nThey have ", 1);
     std::cout << getBaddyHp();
-    nar.typingText(" hp.\n", 1);
+    nar.typingText(" HP.\n", 1);
 
     GunsNArmour *weapon = inventory.items[0];
     GunsNArmour *armour = inventory.items[1];
@@ -36,7 +35,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
 
     if (weapon == nullptr)
     {
-        nar.typingText("\nYou need to select a weapon before fighting!\n", 1);
+        nar.typingText("You need to equip a weapon before fighting.\n", 1);
         return -1;
     }
 
@@ -49,20 +48,21 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     while (baddyHp > 0)
     {
         nar.typingText(player.getUser(), 1);
-        nar.typingText(" is on ", 1);
+        nar.typingText(" is at ", 1);
         cout << player.getHp();
-        nar.typingText(" hp", 1);
+        nar.typingText(" HP", 1);
         if (player.getXtraHp() > 0)
         {
+            nar.typingText(" and ", 1);
             cout << player.getXtraHp();
-            nar.typingText(" armour hp\n", 1);
+            nar.typingText(" armour HP", 1);
         }
 
-        nar.typingText(" and ", 1);
+        nar.typingText(". Ammo: ", 1);
         cout << amo;
-        nar.typingText(" ammo.", 1);
+        nar.typingText(".\n", 1);
         nar.cont_clr();
-        nar.typingText("What would you like to do?\n1. Shoot \n2. Reload\n3. Dodge", 1);
+        nar.typingText("Choose an action:\n1. Shoot\n2. Reload\n3. Dodge\n", 1);
         // Dodge will probably be changed to use consumable...
         char choice = _getch();
         switch (choice)
@@ -71,7 +71,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
             if (amo == 0)
             {
                 system("cls");
-                nar.typingText("You must reload before you can shoot!\nReloading for you and skipping turn.", 1);
+                nar.typingText("You must reload before you can shoot.\nReloading and skipping your turn.", 1);
                 reload(&amo, strtAmo);
                 // add an if for whether paul is dead or not...
                 baddysGo(getDifficulty(), inventory, player, armour);
@@ -85,7 +85,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
                 std::cout << "\n";
                 if (eCtr == 0)
                 {
-                    nar.typingText("You must hit Enter or Space-Bar in the attack bracket 3 times to deal damage!\nGet ready!\n", 1);
+                    nar.typingText("Press Enter or Space three times when the cursor is in an attack zone to deal damage.\nGet ready!\n", 1);
                     eCtr++;
                 }
                 nar.cont_clr();
@@ -111,9 +111,9 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
                     std::cout << dmg;
                     nar.typingText(" damage to ", 1);
                     nar.typingText(getBaddyName(), 1);
-                    nar.typingText(", they are now on ", 1);
+                    nar.typingText(". They are now at ", 1);
                     std::cout << baddyHp;
-                    nar.typingText(" hp", 1);
+                    nar.typingText(" HP.", 1);
                     nar.cont_clr();
                     if (getBaddyHp() > 0)
                     {
@@ -133,8 +133,8 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
         case ('2'):
             if (amo == strtAmo)
             {
-                nar.typingText("\nYour ammo is already full!\n", 1);
-                std::cout << amo << "/" << strtAmo << " ammo" << "\n";
+                nar.typingText("Your ammo is already full.\n", 1);
+                std::cout << amo << "/" << strtAmo << " ammo\n";
                 nar.cont_clr();
                 continue;
             }
@@ -143,14 +143,14 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
             // bad guy go
             break;
         case ('3'):
-            nar.typingText("\nYou dodge!\n", 1);
+            nar.typingText("You dodge!\n", 1);
             // dodge or somehting;
             break;
         }
     }
 
     // give good loot option
-    nar.typingText("\nCongrats you defeated ", 5);
+    nar.typingText("Congratulations, you defeated ", 5);
     std::cout << getBaddyName() << "!" << std::endl;
     return 0;
 }
@@ -166,7 +166,7 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
         damageToDeal = rand() % (dif + 1) + 1; // will scale with difficulty (minimum 1 max 6 damage)
 
     nar.typingText(getBaddyName(), 1);
-    nar.typingText("'s go!\n", 1);
+    nar.typingText("'s turn!\n", 1);
     // make animation of some kind
     if (damageToDeal != 0)
     {
@@ -187,11 +187,12 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
                 nar.typingText(armour->getName(), 1);
                 nar.typingText(" broke!\n", 1);
                 inventory.items[1] = nullptr;
+                inventory.changeACtr(-1);
             }
             damageToDeal -= absorbedDmg;
             nar.typingText("You absorbed ", 1);
             cout << absorbedDmg;
-            nar.typingText(" damage, thanks to your ", 1);
+            nar.typingText(" damage thanks to your ", 1);
             nar.typingText(armour->getName(), 1);
             cout << endl;
         }
@@ -205,23 +206,21 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
         player.setHp(0);
     if (damageToDeal > 0)
     {
-        cout << "\n";
         nar.typingText(player.getUser(), 1);
         nar.typingText(" took ", 1);
         cout << damageToDeal;
-        nar.typingText(" hp damage from ", 1);
+        nar.typingText(" HP damage from ", 1);
         nar.typingText(getBaddyName(), 1);
         cout << endl;
     }
     else
     {
-        nar.typingText("Luckily you took no hp damage!", 1);
-        // Sleep(100);
+        nar.typingText("Luckily, you took no HP damage.",1);
         nar.typingText("\nYet.", 100);
     }
     if (player.getHp() == 0)
     {
-        nar.typingText("You died :(", 20);
+        nar.typingText("You died. :(", 20);
         abort();
     }
 
@@ -239,10 +238,8 @@ Enemy::Enemy(int eHp, std::string name, int difficulty, Inventory &inventory, Pl
 void Enemy::reload(int *ammos, int maxAmmos)
 {
     Narrative nar;
-    std::cout << std::endl;
-    std::cout << *ammos << "/" << maxAmmos << " ammo" << "\n";
     *ammos = maxAmmos;
-    nar.typingText("Has been reloaded to full \n", 1);
-    std::cout << *ammos << "/" << maxAmmos << " ammo" << "\n";
+    nar.typingText("Reloaded to full capacity.\n", 1);
+    std::cout << *ammos << "/" << maxAmmos << " ammo\n";
     nar.cont_clr();
 }

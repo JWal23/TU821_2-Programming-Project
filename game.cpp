@@ -60,8 +60,8 @@ void Game::ProcInpts()
             case '0':
                 currentState = DEVSKIPPER;
                 break;
-            default: // like an "else" handles all invalid NUMBER inputs.
-                cout << "\nInvalid choice: Please choose 1, 2, 3 or 4";
+            default:
+                cout << "\nInvalid choice. Please choose 1, 2, 3, or 4.\n";
                 break;
             }
         } while (choice != '0' && choice != '1' && choice != '2' && choice != '3' && choice != '4');
@@ -82,13 +82,12 @@ void Game::Draw()
 
     if (currentState == MENU) // DK
     {
-        cout << "****HOUNTY BUNTER****\n\n"
-             << endl;
+        cout << "****HOUNTY BUNTER****\n\n";
         cout << "****MAIN MENU****" << endl;
-        cout << "(1) Play " << endl;
-        cout << "(2) Instructions" << endl;
-        cout << "(3) Settings" << endl;
-        cout << "(4) Exit" << endl;
+        cout << "(1) Play\n"
+             << "(2) Instructions\n"
+             << "(3) Settings\n"
+             << "(4) Exit\n";
         // use 0 to skip to a developer part
     }
     else if (currentState == Play) // once character selected??
@@ -96,9 +95,9 @@ void Game::Draw()
         Inventory inventory;
         Narrative narrate;
         cout << "****PLAY****" << endl;
-        cout << "(1) Continue Game " << endl;
-        cout << "(2) New Game " << endl;
-        cout << "(3) Exit" << endl;
+        cout << "(1) Continue Game\n"
+             << "(2) New Game\n"
+             << "(3) Exit\n";
         char picker = _getch();
         switch (picker)
         {
@@ -154,15 +153,15 @@ void Game::Draw()
     else if (currentState == Instructions)
     {
         cout << "****INSTRUCTIONS****" << endl;
-        cout << "This is a text based adventure game where you are given different options to choose from." << endl;
-        cout << "Press the key thats presented beside the option you want to chose and press Enter to proceed. " << endl;
-        cout << "To return to main menu, press any key and Enter. " << endl;
+        cout << "This is a text-based adventure game where you choose from a range of options." << endl;
+        cout << "Press the number key beside your choice. You do not need to press Enter." << endl;
+        cout << "To return to the main menu, press any key, then press Enter." << endl;
         // placeholder
     }
     else if (currentState == Settings)
     {
         cout << "Settings are not available yet." << endl;
-        cout << "Press any key and Enter to return to the menu." << endl;
+        cout << "Press any key, then press Enter, to return to the menu." << endl;
         // placeholder
     }
     else if (currentState == DEVSKIPPER)

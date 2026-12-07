@@ -3,11 +3,9 @@
 #include "Player.h"
 #include "narrative.h"
 
-const int MAXGARRAY = 14; // number can change idk how many guns we will need.
 Inventory::Inventory()
 {
-    allGunsNArmour = new GunsNArmour *[MAXGARRAY];
-    //guns
+    // guns
     allGunsNArmour[0] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0); // name, gun or armour, damage, ammo, extrahp.
     allGunsNArmour[1] = new GunsNArmour("Pocket Derringer", ItemTier::Gun, 2, 5, 0);
     allGunsNArmour[2] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0);
@@ -18,14 +16,16 @@ Inventory::Inventory()
     allGunsNArmour[7] = new GunsNArmour("Platinum Deagle", ItemTier::Gun, 8, 7, 0);
     allGunsNArmour[8] = new GunsNArmour("Smith and Wessen 642", ItemTier::Gun, 10, 5, 0);
     allGunsNArmour[9] = new GunsNArmour("Holy Bible", ItemTier::Gun, 100, 100, 0);
-    //armour
+    // armour
     allGunsNArmour[10] = new GunsNArmour("Leather Jacket", ItemTier::Armour, 0, 0, 2);
     allGunsNArmour[11] = new GunsNArmour("Cowboy Boots", ItemTier::Armour, 0, 0, 5);
     allGunsNArmour[12] = new GunsNArmour("Mysterious Cowboy Hat", ItemTier::Armour, 0, 0, 10); // quite how this hat
     // saves your whole person from taking damage is a mystery
     allGunsNArmour[13] = new GunsNArmour("Buckskin Coat", ItemTier::Armour, 0, 0, 15);
-    
-    // allGunsNArmour[8] = new GunsNArmour("Nothing", ItemTier::Armour, 0, 0, 0); // dont need
+    //dang it we need more guns
+    allGunsNArmour[14] = new GunsNArmour("Frontier Peacemaker", ItemTier::Gun, 3, 5, 0);
+    allGunsNArmour[15] = new GunsNArmour("Cattleman's Carbine", ItemTier::Gun, 5, 4, 0);
+
     items[0] = nullptr; // for guns
     items[1] = nullptr; // for armour
 }
@@ -36,13 +36,16 @@ Inventory::~Inventory()
     {
         delete allGunsNArmour[ctr];
     }
-    delete[] allGunsNArmour;
 }
 
 void Inventory::take(int gunTake, int gOrA)
 {
-    cout << "taking " << allGunsNArmour[gunTake]->getName() << endl;
+    cout << "Added to inventory: " << *allGunsNArmour[gunTake];
     items[gOrA] = allGunsNArmour[gunTake];
+    if (gOrA == 0)
+        changeGCtr(gunTake);
+    else
+        changeACtr(gunTake);
 }
 
 GunsNArmour *Inventory::getItem(int index)
@@ -63,16 +66,16 @@ void Player::characterCreator() // make bool
     Narrative nar;
     cout << "****Character Creator****" << endl;
     fstream writeFile("userInfo.txt", ios::out); // write to file
-    cout << "What would you like to name your character? " << endl;
+    cout << "What would you like to name your character?" << endl;
     cin >> userName;
     writeFile << userName << endl; // saves username followed by newline
-    cout << "\nChoose a password for this account." << endl;
+    cout << "Choose a password for this account." << endl;
     cin >> password;
     writeFile << password << endl; // saves password followed by newline
-    cout << "\nNew Username and Password saved.";
+    cout << "Username and password saved.\n";
     nar.cont_clr();
     writeFile.close();
-    cout << userName << endl;
+    cout << "Character created for " << userName << ".\n";
 }
 
 bool Player::loadCharacter(Inventory &inventory, Place &place)
@@ -82,7 +85,7 @@ bool Player::loadCharacter(Inventory &inventory, Place &place)
     fstream readFile("userInfo.txt", ios::in); // read from file
     if (!readFile.is_open())
     {
-        cerr << "User File failed to open\nSave file has been lost or has not been created." << endl;
+        cerr << "User file failed to open.\nThe save file may be missing or lost." << endl;
         return false;
     }
 
@@ -121,8 +124,8 @@ bool Player::loadCharacter(Inventory &inventory, Place &place)
 
             inventory.items[0] = nullptr;
             inventory.items[1] = nullptr;
-            inventory.gCtr = 0;
-            inventory.aCtr = 0;
+            inventory.gCtr = -1;
+            inventory.aCtr = -1;
 
             if (savedLoc != 0) // Home starts with no equipment
             {
@@ -141,7 +144,7 @@ bool Player::loadCharacter(Inventory &inventory, Place &place)
     }
     else
     {
-        cout << "Incorrect username or password\n";
+        cout << "Incorrect username or password.\n";
         system("pause");
         system("cls");
         rtn = false;
@@ -156,7 +159,7 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
     GunsNArmour *gun = inventory.items[0];
     if (gun == nullptr || inventory.gCtr < 0 || inventory.gCtr >= MAXGARRAY || inventory.getItem(inventory.gCtr) != gun || gun->getTier() != ItemTier::Gun)
     {
-        cerr << "Cannot save: invalid gun in inventory." << endl;
+        cerr << "Cannot save: the inventory has no valid gun." << endl;
         return;
     }
 
@@ -164,21 +167,21 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
     if (armour != nullptr &&
         (inventory.aCtr < 0 || inventory.aCtr >= MAXGARRAY || inventory.getItem(inventory.aCtr) != armour || armour->getTier() != ItemTier::Armour))
     {
-        cerr << "Cannot save: invalid armour in inventory." << endl;
+        cerr << "Cannot save: the armour in the inventory is invalid." << endl;
         return;
     }
 
     fstream writeTo("userInfo.txt", ios::out);
     if (!writeTo.is_open())
     {
-        cerr << "User File failed to open" << endl;
+        cerr << "User file failed to open." << endl;
         return;
     }
 
     Narrative nar;
     nar.typingText("Saving inventory and current location for ", 1);
     nar.typingText(getUser(), 1);
-    nar.typingText("\nSaving:\n", 1);
+    nar.typingText(":\nInventory:\n", 1);
     nar.typingText("1) ", 1);
     nar.typingText(gun->getName(), 1);
     if (armour != nullptr)
@@ -193,7 +196,7 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
     writeTo << password << endl;
     writeTo << place.placeCtr << endl;
     writeTo << inventory.gCtr << endl;
-    cout << "\n\n";
+    cout << '\n';
     if (armour != nullptr)
     {
         writeTo << inventory.aCtr << endl;
@@ -206,4 +209,30 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
     writeTo.close();
     system("pause");
     system("cls");
+}
+
+ostream &operator<<(ostream &os, GunsNArmour &g)
+{
+    Narrative nar;
+    os << g.getName();
+    if (g.getTier() == ItemTier::Gun)
+    {
+        nar.typingText(" - Ammo: ", 1);
+        os << g.ammo;
+        if (g.ammo == 1)
+            nar.typingText(" round; damage: ", 1);
+        else
+            nar.typingText(" rounds; damage: ", 1);
+        os << g.getDamage();
+        nar.typingText(".", 1);
+        os << endl;
+    }
+    else
+    {
+        nar.typingText(" - Bonus HP: ", 1);
+        os << g.getBonusHp();
+        nar.typingText(".", 1);
+        os << endl;
+    }
+    return os;
 }

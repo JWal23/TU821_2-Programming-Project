@@ -12,7 +12,7 @@ string HeadsOrTails::flipAnimate()
     pos.X = getX();
     pos.Y = getY() - 5;
     SetConsoleCursorPosition(handle, pos);
-    std::cout << "\nBeginning Flip... ";
+    std::cout << "\nBeginning the coin flip... ";
     Sleep(100);
 
     pos.Y = getY();
@@ -77,11 +77,11 @@ string HeadsOrTails::flipAnimate()
     Sleep(500);
     std::cout << " " << result;
     if (result == choice)
-        std::cout << "! Congrats!\n";
+        std::cout << "! Congratulations!\n";
     // add winnings;
 
     else
-        std::cout << " :( Unlucky.\n";
+        std::cout << " - Unlucky.\n";
     // add losers prize;
     showCurs();
     // int stop; // testing purposes
@@ -110,10 +110,10 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     {
         do
         {
-            nar.typingText("Please select which item you would like to wager\n\n1) ", 1);
-            nar.typingText(gun->getName(), 1);
-            nar.typingText("\n2) ", 1);
-            nar.typingText(armour->getName(), 1);
+            nar.typingText("Choose an item to wager:\n1) ", 1);
+            cout << *gun;
+            nar.typingText("2) ", 1);
+            cout << *armour;
 
             switch (choose = _getch())
             {
@@ -134,7 +134,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
                 break;
 
             default:
-                std::cout << "You must enter either 1, or 2.\nPlease retry :)";
+                std::cout << "Please enter 1 or 2.\n";
                 nar.cont_clr();
             }
         } while (choose != '1' && choose != '2');
@@ -143,8 +143,8 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     {
         do
         {
-            nar.typingText("Please select which item you would like to wager\n\n1) ", 1);
-            nar.typingText(gun->getName(), 1);
+            nar.typingText("Choose an item to wager:\n1) ", 1);
+            cout << *gun;
             switch (choose = _getch())
             {
             case ('1'):
@@ -157,15 +157,15 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
                 break;
 
             default:
-                std::cout << "You must enter 1,.\nPlease retry";
+                std::cout << "Please enter 1 to wager your weapon.\n";
                 nar.cont_clr();
             }
         } while (choose != '1');
     }
-    nar.typingText("\n\nWagering\n", 1);
+    nar.typingText("\nWagering: ", 1);
     nar.typingText(wager->getName(), 1);
     nar.cont_clr();
-    std::cout << "Pick: \n(1)Heads\n(2)Tails\n";
+    std::cout << "Choose heads or tails:\n1) Heads\n2) Tails\n";
     char key;
     do
     {
@@ -180,7 +180,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
             std::cout << choice;
             break;
         default:
-            std::cout << "You must enter either 1, or 2.\nPlease retry :)";
+            std::cout << "Please enter 1 or 2.\n";
             nar.cont_clr();
         }
     } while (key != 49 && key != 50);
@@ -189,10 +189,9 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     {
         nar.typingText("Your ", 1);
         nar.typingText(wager->getName(), 1);
-        nar.typingText(" has been replaced with a ", 1);
-        nar.typingText(winnings->getName(), 1);
-        nar.typingText(", congrats!\n", 1);
+        nar.typingText(" has been upgraded!\n", 1);
         inventory.take(wNum, slot); // would be cool to use weapon instead of wNum, but that requires restructuring
+        nar.typingText("Congratulations!\n", 1);
         // take function and everything that calls it, so will leave gunTake as an int.
         if (slot == 1)
             inventory.changeACtr(wNum);
@@ -204,9 +203,9 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
     {
         if (wager->getTier() == ItemTier::Gun)
         {
-            nar.typingText("We won't leave you empty handed\nHeres a ", 1);
+            nar.typingText("We won't leave you empty-handed.\nHere's a ", 1);
             nar.typingText(losersComp->getName(), 1);
-            nar.typingText(" instead, enjoy!\n", 1);
+            nar.typingText(" instead. Enjoy!\n", 1);
             inventory.take(lNum, slot); // would be cool to use weapon instead of wNum, but that requires restructuring
                                         // take function and everything that calls it, so will leave gunTake as an int.
             inventory.changeGCtr(lNum);
@@ -216,7 +215,9 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
         {
             nar.typingText("You lost your ", 1);
             nar.typingText(wager->getName(), 1);
+            nar.typingText(".\n", 1);
             inventory.items[1] = nullptr; // removing armour
+            inventory.changeACtr(-1);
             rtn = false;
 
         }
