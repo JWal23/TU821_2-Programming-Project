@@ -21,6 +21,10 @@ private:
     void investigateOutside(Inventory &inv, Player &player);
     void gambling(Inventory &inv, Player &player);
 
+    //shtick functions
+    void reasonForVisit(Inventory &inv);
+    void shootoutGame(Inventory &inv);
+
     // church functions
     void unlockTheVault(Inventory &inv, Player &player);
     void graveDigging(Inventory &inv, Player &player);
