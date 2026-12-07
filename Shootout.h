@@ -1,17 +1,10 @@
-#pragma once
-#include <string>
-#include <conio.h>
-#include <chrono>
+// #pragma once
+// #include <string>
 
-#include "Player.h"
-#include "Narrative.h"
-#include "Publican.h"
-
-class Shootout
-{
-    private:
-    void dialogue();
-    double reactionTime = 0;
+// class Shootout
+// {
+//     private:
+//     double reactionTime = 0;
 
     public:
     void strangerDialogue();
