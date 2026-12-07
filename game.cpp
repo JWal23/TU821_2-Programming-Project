@@ -197,26 +197,22 @@ void Game::cave()
 // RUNNING THE GAME ---------------------------------------------------------------------------------------------------------------------------------------------
 
 void Game::devSkip(Player& player, Inventory& inv)
-{
-    void strangerDialogue();
-    void reasonForVisit();
-    void shootoutGame();
-    
-    // Loot lt;
+{ 
+    Loot lt;
 
-    // // calling chest menu with revolver & shotgun
-    // lt.chest_menu(0, 1, inv);
-    // system("pause");
-    // system("cls");
-    // lt.chest_menu(5, 6, inv);
-    // system("pause");
-    // system("cls");
-    // // creating enemy paul with 3hp
-    // // Enemy nme(20, "Paul", 2, inventory, player);
-    // // player.saveState(inventory);
-    // HeadsOrTails play;
-    // play.gamble(inv, player);
-    // abort();
+    // calling chest menu with revolver & shotgun
+    lt.chest_menu(0, 1, inv);
+    system("pause");
+    system("cls");
+    lt.chest_menu(5, 6, inv);
+    system("pause");
+    system("cls");
+    // creating enemy paul with 3hp
+    // Enemy nme(20, "Paul", 2, inventory, player);
+    // player.saveState(inventory);
+    HeadsOrTails play;
+    play.gamble(inv, player);
+    abort();
 }
 
 Game::Game()
