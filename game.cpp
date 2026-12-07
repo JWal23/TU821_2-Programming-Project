@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "headsOrTails.h"
+#include "Shootout.h"
 using namespace std;
 // if you wanna look at the headers for each section
 // look at the name of the .cpp, and find its corresponding .h file,
@@ -197,21 +198,25 @@ void Game::cave()
 
 void Game::devSkip(Player& player, Inventory& inv)
 {
-    Loot lt;
+    void strangerDialogue();
+    void reasonForVisit();
+    void shootoutGame();
+    
+    // Loot lt;
 
-    // calling chest menu with revolver & shotgun
-    lt.chest_menu(0, 1, inv);
-    system("pause");
-    system("cls");
-    lt.chest_menu(5, 6, inv);
-    system("pause");
-    system("cls");
-    // creating enemy paul with 3hp
-    // Enemy nme(20, "Paul", 2, inventory, player);
-    // player.saveState(inventory);
-    HeadsOrTails play;
-    play.gamble(inv, player);
-    abort();
+    // // calling chest menu with revolver & shotgun
+    // lt.chest_menu(0, 1, inv);
+    // system("pause");
+    // system("cls");
+    // lt.chest_menu(5, 6, inv);
+    // system("pause");
+    // system("cls");
+    // // creating enemy paul with 3hp
+    // // Enemy nme(20, "Paul", 2, inventory, player);
+    // // player.saveState(inventory);
+    // HeadsOrTails play;
+    // play.gamble(inv, player);
+    // abort();
 }
 
 Game::Game()
