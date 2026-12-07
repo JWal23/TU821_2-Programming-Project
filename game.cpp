@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "headsOrTails.h"
+#include "shootout.h"
 using namespace std;
 // if you wanna look at the headers for each section
 // look at the name of the .cpp, and find its corresponding .h file,
