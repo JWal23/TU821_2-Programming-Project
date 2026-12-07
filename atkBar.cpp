@@ -39,8 +39,13 @@ bool AtkBar::initAttkBar()
                         system("cls");
                         setBarSpeed(getBarSpeed() - 10);
                         numberRuns = numberRuns - 1;
-                        std::cout << "HIT!\n"
-                                  << numberRuns << " more hits until you deal damage.";
+                        std::cout << "HIT!\n";
+                        if (numberRuns == 0)
+                            std::cout << "Damage dealt.\n";
+                        else if (numberRuns == 1)
+                            std::cout << "1 more successful hit needed to deal damage.\n";
+                        else
+                            std::cout << numberRuns << " more successful hits needed to deal damage.\n";
                         system("pause");
                         system("cls");
                         if (numberRuns != 0)
