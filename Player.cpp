@@ -7,7 +7,7 @@ Inventory::Inventory()
 {
     // guns
     allGunsNArmour[0] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0); // name, gun or armour, damage, ammo, extrahp.
-    allGunsNArmour[1] = new GunsNArmour("Pocket Derringer", ItemTier::Gun, 2, 5, 0);
+    allGunsNArmour[1] = new GunsNArmour("Pocket Derringer", ItemTier::Gun, 3, 3, 0);
     allGunsNArmour[2] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0);
     allGunsNArmour[3] = new GunsNArmour("Double-Barrel Shotgun", ItemTier::Gun, 5, 2, 0);
     allGunsNArmour[4] = new GunsNArmour("Lever-Action Rifle", ItemTier::Gun, 7, 1, 0);

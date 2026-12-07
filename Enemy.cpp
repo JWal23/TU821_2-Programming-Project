@@ -150,6 +150,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     }
 
     // give good loot option
+    player.setHp(5);
     nar.typingText("Congratulations, you defeated ", 5);
     std::cout << getBaddyName() << "!" << std::endl;
     return 0;
