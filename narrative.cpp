@@ -5,6 +5,7 @@
 
 #include "narrative.h"
 #include "loot.h"
+#include "shootout.h"
 #include "HeadsOrTails.h"
 #include "Player.h"
 #include "Enemy.h"
@@ -227,13 +228,14 @@ void Narrative::gambling(Inventory &inv, Player &player) // bar function
 
 void Narrative::shticksDialogue(Inventory &inv, Player &player)
 {
+    Shootout shot;
     typingText("After running away you reach the edge of town...", 1);
     cont_clr();
     typingText("You see a stranger approaching you", 1);
     cont_clr();
     typingText("Stranger: Who are you? I don't recognise you.\n\n", 1);
     cont_clr();
-    typingText("The stranger is one of Paul's associates!\n\n'I need to play it cool' - You", 1);
+    typingText("The stranger is one of Paul's associates!\n\n'I need to play it cool' - You\n\n", 1);
 
     char choice;
     do
@@ -249,7 +251,7 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
             char choice2;
             do
             {
-                typingText("Stranger: No I don't, care to jog my memory?\n", 1);
+                typingText("\n\nStranger: No I don't, care to jog my memory?\n", 1);
                 typingText("(1) We met at the bar\n", 1);
                 typingText("(2) We met at the stables \n", 1);
                 choice2 = _getch();
@@ -261,7 +263,7 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
                     char choice3;
                     do
                     {
-                        typingText("Stranger: Oh yeah? Then what was I drinking?\n", 1);
+                        typingText("\n\nStranger: Oh yeah? Then what was I drinking?\n", 1);
                         typingText("(1) Whisky\n", 1);
                         typingText("(2) Rum\n", 1);
                         typingText("(3) Beer\n", 1);
@@ -269,18 +271,48 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
                         switch (choice3)
                         {
                         case '1':
-                            typingText("Stranger: You're lying, I never drink whisky!\n", 1);
-                            shootoutGame(inv);
+                            typingText("\n\nStranger: You're lying, I never drink whisky!\n", 1);
+                            if (shot.shootoutGame(inv))
+                            {
+                                Loot chest;
+                                chest.chest_menu(10, 8, inv);
+                                cont_clr();
+                                typingText("After defeating the cowboy and taking his loot, a rundown church at the edge of town catches your eye...", 1);
+                                cont_clr();
+                                typingText("'That places empty...maybe we should check it out'- You", 1);
+                                cont_clr();
+                            }
+                            else
+                            {
+                                typingText("Too slow, the cowboy shot you", 1);
+                                typingText("You died!", 1);
+                                abort();
+                            }
                             break;
 
                         case '2':
-                            typingText("Stranger: Heh thats a lucky guess, what are you doing here anyways?\n", 1);
+                            typingText("\n\nStranger: Heh thats a lucky guess, what are you doing here anyways?\n", 1);
                             reasonForVisit(inv);
                             break;
 
                         case '3':
-                            typingText("Stranger: Lies!! I hate beer!\n", 1);
-                            shootoutGame(inv);
+                            typingText("\n\nStranger: Lies!! I hate beer!\n", 1);
+                            if (shot.shootoutGame(inv))
+                            {
+                                Loot chest;
+                                chest.chest_menu(10, 8, inv);
+                                cont_clr();
+                                typingText("After defeating the cowboy and taking his loot, a rundown church at the edge of town catches your eye...", 1);
+                                cont_clr();
+                                typingText("'That places empty...maybe we should check it out'- You", 1);
+                                cont_clr();
+                            }
+                            else
+                            {
+                                typingText("Too slow, the cowboy shot you", 1);
+                                typingText("You died!", 1);
+                                abort();
+                            }
                             break;
 
                         default:
@@ -293,8 +325,23 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
                 }
 
                 case '2':
-                    typingText("Stranger: I haven't been to the stables in years, liar!\n\nPrepare to die!!", 1);
-                    shootoutGame(inv);
+                    typingText("\n\nStranger: I haven't been to the stables in years, liar!\n\nPrepare to die!!", 1);
+                    if (shot.shootoutGame(inv))
+                    {
+                        Loot chest;
+                        chest.chest_menu(10, 8, inv);
+                        cont_clr();
+                        typingText("After defeating the cowboy and taking his loot, a rundown church at the edge of town catches your eye...", 1);
+                        cont_clr();
+                        typingText("'That places empty...maybe we should check it out'- You", 1);
+                        cont_clr();
+                    }
+                    else
+                    {
+                        typingText("Too slow, the cowboy shot you", 1);
+                        typingText("You died!", 1);
+                        abort();
+                    }
                     break;
 
                 default:
@@ -307,7 +354,7 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
         }
 
         case '2':
-            typingText("Stranger: We don't take too kindly to new folks. What are you doing here?\n", 1);
+            typingText("\n\nStranger: We don't take too kindly to new folks. What are you doing here?\n", 1);
             reasonForVisit(inv);
             break;
 
@@ -321,7 +368,7 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
 // SHTICK FUNCTIONS
 void Narrative::reasonForVisit(Inventory &inv)
 {
-
+    Shootout shot;
     char choice;
     do
     {
@@ -331,14 +378,29 @@ void Narrative::reasonForVisit(Inventory &inv)
         switch (choice)
         {
         case '1':
-            typingText("Stranger: Look for Paul, he'll have some work for you.\n", 1);
+            typingText("\n\nStranger: Look for Paul, he'll have some work for you.\n", 1);
             cont_clr();
             typingText("Once the stranger leaves, you continue your path to the edge of town, when rundown church sparks interest...", 1);
             break;
 
         case '2':
-            typingText("Stranger: What did you just say to me?\n", 1);
-            shootoutGame(inv);
+            typingText("\n\nStranger: What did you just say to me?\n", 1);
+            if (shot.shootoutGame(inv))
+            {
+                Loot chest;
+                chest.chest_menu(10, 8, inv);
+                cont_clr();
+                typingText("After defeating the cowboy and taking his loot, a rundown church at the edge of town catches your eye...", 1);
+                cont_clr();
+                typingText("'That places empty...maybe we should check it out'- You", 1);
+                cont_clr();
+            }
+            else
+            {
+                typingText("Too slow, the cowboy shot you", 1);
+                typingText("You died!", 1);
+                abort();
+            }
             break;
 
         default:
@@ -347,74 +409,6 @@ void Narrative::reasonForVisit(Inventory &inv)
         }
     } while (choice != '1' && choice != '2');
 }
-
-void Narrative::shootoutGame(Inventory &inv)
-{
-    typingText("Reaction test\n\n", 1);
-    typingText("Press space to start", 1);
-
-    _getch();
-
-    auto now = std::chrono::steady_clock::now();
-
-    int delay = 1 + (now.time_since_epoch().count() % 10);
-
-    std::cout << "Get ready" << std::endl;
-
-    auto waitStart = std::chrono::steady_clock::now();
-
-    while (std::chrono::duration<double>(
-               std::chrono::steady_clock::now() - waitStart)
-               .count() < delay)
-    {
-        if (_kbhit())
-        {
-            _getch();
-            std::cout << "Too early. Try again" << std::endl;
-            return;
-        }
-    }
-
-    std::cout << "GO!" << std::endl;
-
-    // start timer
-    auto start = std::chrono::steady_clock::now();
-
-    while (true)
-    {
-        if (_kbhit())
-        {
-            char key = _getch();
-
-            if (key == ' ')
-            {
-                auto end = std::chrono::steady_clock::now();
-
-                double reactionTime =
-                    std::chrono::duration<double, std::milli>(end - start).count();
-
-                if (reactionTime < 500)
-                {
-                    typingText("BANG!, you shot the cowboy", 1);
-
-                    Loot chest;
-                    chest.chest_menu(10, 8, inv);
-                    cont_clr();
-                    typingText("After defeating the cowboy and taking his loot, a rundown church at the edge of town catches your eye...", 1);
-                    cont_clr();
-                    typingText("'That places empty...maybe we should check it out'- You", 1);
-                    cont_clr();
-                }
-                else
-                {
-                    typingText("Too slow, the cowboy shot you", 1);
-                }
-
-                break;
-            }
-        }
-    }
-} // bomboclat why is this here! @Doill kim!!
 
 // CHURCH DIALOGUE ---------------------------------------------------------------------------------------------------------------------------
 
@@ -697,6 +691,7 @@ void Narrative::riddle(Inventory &inv, Player &player)
 
 void Narrative::bossFight(Inventory &inv, Player &player)
 {
+    Shootout shot;
     typingText("'I didn't expect you to make it this far, boy...' - Big Paul", 1);
     cont_clr();
     typingText("'You've come for my bounty, eh? Let's see if you can take it!' - Big Paul", 1);
@@ -704,13 +699,30 @@ void Narrative::bossFight(Inventory &inv, Player &player)
 
     // fight paul
     Enemy paul(50, "Paul", 4, inv, player);
-    //now add reaction speed test!, and add a bit of dialogue before? eg
-    //OW! paul exclaims in pain,\n I have one more thing i know will stop you!!
-    //now reaction test
+    // now add reaction speed test!, and add a bit of dialogue before? eg
+    typingText("'OW! paul exclaims in pain.'\n'I have one more thing I know will stop you!!'", 1);
+    cont_clr();
+    typingText("You see paul reach for the revolver in his holster...", 1);
+    cont_clr();
+    if (shot.shootoutGame(inv))
+    {
+        typingText("sick shot pal",1);
+        cont_clr();
+    }
+    else
+    {
+        typingText("Too slow, the cowboy shot you", 1);
+        typingText("You died!", 1);
+    }
+
+    // now reaction test
+
     typingText("******* CONGRATULATIONS! *******\n\n", 1);
     typingText("You have beaten Paul and ended his tyranny!", 1);
     cont_clr();
-    typingText("You have received his bounty, and the town rejoices at its newfound peace.", 1);
+    typingText("You have received his bounty, \na ",1);
+    cout << inv.getItem(0)<<endl;
+    typingText("The town rejoices at its newfound peace.", 1);
     cont_clr();
     typingText("Thank you for playing our game!\n", 5);
     typingText("***** BOUNTY HUNTER *****", 5);
