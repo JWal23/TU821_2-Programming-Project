@@ -40,7 +40,7 @@ Inventory::~Inventory()
 
 void Inventory::take(int gunTake, int gOrA)
 {
-    cout << "Added to inventory: " << *allGunsNArmour[gunTake];
+    cout << "\n\nAdded to inventory: " << *allGunsNArmour[gunTake];
     setEquippedItem(gOrA, allGunsNArmour[gunTake]);
     if (gOrA == 0)
         changeGCtr(gunTake);

@@ -108,7 +108,7 @@ int Narrative::minidialogue()
         case '1':
             system("cls");
             typingText("'It's the big red wooden building in the middle of town. You can't miss it.' - Passing Cowboy\n", 1);
-            system("pause");
+            cont_clr();
             typingText("'I guess I'll go check it out.' - You\n", 1);
             cont_clr();
             return 1; // calls the bar() function from game.cpp
@@ -159,6 +159,7 @@ void Narrative::barDialogue(Inventory &inv, Player &player)
 // bar functions:
 void Narrative::goToBar(Inventory &inv, Player &player)
 {
+    system("cls");
     typingText("At the bar, you see a shady figure shuffling cards.\n", 1);
     typingText("You catch his eye, and he signals for you to come over...", 1);
     cont_clr();
@@ -544,6 +545,7 @@ void Narrative::unlockTheVault(Inventory &inv, Player &player)
         typingText("You have unlocked a new weapon:\n--The Holy Bible--\nWould you like to equip it?\n", 1);
         inv.take(9, 0);
         inv.changeGCtr(9);
+        cont_clr();
         // yes or no // idk how you wanna pick up weapons
     }
     else
@@ -562,7 +564,7 @@ void Narrative::unlockTheVault(Inventory &inv, Player &player)
 
 void Narrative::graveDigging(Inventory &inv, Player &player)
 {
-    typingText("With a nearby shovel, you start digging.", 1);
+    typingText("\nWith a nearby shovel, you start digging.", 1);
     cont_clr();
     typingText("After a while, you hit something solid.", 1);
     cont_clr();
@@ -725,7 +727,7 @@ void Narrative::bossFight(Inventory &inv, Player &player)
     typingText("The town rejoices at its newfound peace.", 1);
     cont_clr();
     typingText("Thank you for playing our game!\n", 5);
-    typingText("***** BOUNTY HUNTER *****", 5);
+    // typingText("***** BOUNTY HUNTER *****", 5);
     cont_clr();
 }
 
