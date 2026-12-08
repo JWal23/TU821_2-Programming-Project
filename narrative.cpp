@@ -253,7 +253,7 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
             {
                 typingText("\n\nStranger: No I don't, care to jog my memory?\n", 1);
                 typingText("(1) We met at the bar\n", 1);
-                typingText("(2) We met at the stables \n", 1);
+                typingText("(2) We met at the church \n", 1);
                 choice2 = _getch();
                 switch (choice2)
                 {
@@ -325,7 +325,7 @@ void Narrative::shticksDialogue(Inventory &inv, Player &player)
                 }
 
                 case '2':
-                    typingText("\n\nStranger: I haven't been to the stables in years, liar!\n\nPrepare to die!!", 1);
+                    typingText("\n\nStranger: You're lying! I'm an atheist!\n\nPrepare to die!!", 1);
                     if (shot.shootoutGame(inv))
                     {
                         Loot chest;
@@ -372,15 +372,15 @@ void Narrative::reasonForVisit(Inventory &inv)
     char choice;
     do
     {
-        typingText("(1) I'm looking for work.\n", 1);
+        typingText("(1) I'm looking for Paul, I want to join the Crusty Crew.\n", 1);
         typingText("(2) None of your business.\n", 1);
         choice = _getch();
         switch (choice)
         {
         case '1':
-            typingText("\n\nStranger: Look for Paul, he'll have some work for you.\n", 1);
+            typingText("\n\nStranger: Check out the church, he's probably there reading his holy bible.\n", 1);
             cont_clr();
-            typingText("Once the stranger leaves, you continue your path to the edge of town, when rundown church sparks interest...", 1);
+            typingText("Once the stranger leaves, you continue your path to the edge of town where the church resides...", 1);
             break;
 
         case '2':
