@@ -7,6 +7,7 @@
 #include "Enemy.h"
 #include "headsOrTails.h"
 #include "CowboyAni.h"
+#include "shootout.h"
 
 using namespace std;
 // if you wanna look at the headers for each section
@@ -243,15 +244,8 @@ void Game::cave(Inventory &inv, Player &player)
 
 void Game::devSkip(Player &player, Inventory &inv)
 {
-    Loot lt;
-
-    // calling chest menu with revolver & shotgun
-    lt.chest_menu(2, 3, inv); // revolver, double-barrel shotgun
-    system("pause");
-    system("cls");
-    lt.chest_menu(10, 11, inv); // leather jacket, cowboy boots
-    system("pause");
-    system("cls");
+    Shootout shot;
+    shot.shootoutGame(inv);
     // creating enemy paul with 3hp
     // Enemy nme(20, "Paul", 2, inventory, player);
     // player.saveState(inventory);

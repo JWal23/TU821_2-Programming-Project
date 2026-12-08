@@ -715,6 +715,7 @@ void Narrative::bossFight(Inventory &inv, Player &player)
     {
         typingText("Too slow, the cowboy shot you", 1);
         typingText("You died!", 1);
+        abort();
     }
 
     // now reaction test
@@ -723,7 +724,7 @@ void Narrative::bossFight(Inventory &inv, Player &player)
     typingText("You have beaten Paul and ended his tyranny!", 1);
     cont_clr();
     typingText("You have received his bounty, \na ",1);
-    cout << inv.getItem(0)<<endl;
+    cout << *inv.getItem(0)<<endl;
     typingText("The town rejoices at its newfound peace.", 1);
     cont_clr();
     typingText("Thank you for playing our game!\n", 5);

@@ -9,6 +9,7 @@
 #include "Shootout.h"
 #include "Player.h"
 
+
 bool Shootout::shootoutGame(Inventory &inv)
 {
     HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -25,7 +26,7 @@ bool Shootout::shootoutGame(Inventory &inv)
     nar.typingText("Press space to start", 1);
     nar.cont_clr();
 
-    _getch();
+    // _getch();
 
     auto now = std::chrono::steady_clock::now();
 
@@ -38,6 +39,7 @@ bool Shootout::shootoutGame(Inventory &inv)
     while (std::chrono::duration<double>(
                std::chrono::steady_clock::now() - waitStart)
                .count() < delay)
+
     {
         if (_kbhit())
         {
@@ -58,16 +60,17 @@ bool Shootout::shootoutGame(Inventory &inv)
         {
             char key = _getch();
 
-            if (key == ' ')
+            if (key == ' ' || key == '\r')
             {
                 auto end = std::chrono::steady_clock::now();
 
                 double reactionTime =
                     std::chrono::duration<double, std::milli>(end - start).count();
 
-                if (reactionTime < 700)
+                if (reactionTime < 800)
                 {
                     nar.typingText("*BANG*\nYou win!", 1);
+                    nar.cont_clr();
                     rtn = true;
                 }
                 else
