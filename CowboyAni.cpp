@@ -87,6 +87,12 @@ void Cowboy::dispCowboy()
 
 void Cowboy::playAnimation()
 {
+    ShowCursor(false);
+    HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_CURSOR_INFO cursorInfo{};
+    GetConsoleCursorInfo(handle, &cursorInfo);
+    cursorInfo.bVisible = FALSE;
+    SetConsoleCursorInfo(handle, &cursorInfo);
 
     setXY(22, 3);
     string display = "HOUNTY BUNTER!";
@@ -99,4 +105,5 @@ void Cowboy::playAnimation()
     }
     setXY(0, 15);
     gotoXY(getX(), getY());
+
 }
