@@ -13,9 +13,9 @@ class Place
 private:
     string PlaceName;        // stores name of the location
     string PlaceDescription; // stores the description of place
+    int placeCtr = 0;
 
 public:
-    int placeCtr;
     Place();                         // default constructor
     Place(string name, string desc); // overloaded constructor:initialises name and description of place
 
@@ -26,4 +26,6 @@ public:
 
     string getPlacename();        // returns place name
     string getPLaceDescription(); // returns place description
+    int getPlaceCtr() { return placeCtr; }
+    void setPlaceCtr(int ctr) { placeCtr = ctr; }
 };
