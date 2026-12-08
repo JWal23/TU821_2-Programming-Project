@@ -105,5 +105,8 @@ void Cowboy::playAnimation()
     }
     setXY(0, 15);
     gotoXY(getX(), getY());
-
+    ShowCursor(true);
+    GetConsoleCursorInfo(handle, &cursorInfo);
+    cursorInfo.bVisible = TRUE;
+    SetConsoleCursorInfo(handle, &cursorInfo);
 }

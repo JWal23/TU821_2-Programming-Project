@@ -2,6 +2,7 @@
 #include <string>
 #include <conio.h>
 #include <chrono>
+#include <windows.h>
 
 #include "loot.h"
 #include "Narrative.h"
@@ -10,6 +11,13 @@
 
 bool Shootout::shootoutGame(Inventory &inv)
 {
+    HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_CURSOR_INFO cursorInfo{};
+    ShowCursor(false);
+    GetConsoleCursorInfo(handle, &cursorInfo);
+    cursorInfo.bVisible = FALSE;
+    SetConsoleCursorInfo(handle, &cursorInfo);
+
     Narrative nar;
     bool rtn;
 
@@ -71,5 +79,9 @@ bool Shootout::shootoutGame(Inventory &inv)
             }
         }
     }
+    ShowCursor(true);
+    GetConsoleCursorInfo(handle, &cursorInfo);
+    cursorInfo.bVisible = TRUE;
+    SetConsoleCursorInfo(handle, &cursorInfo);
     return rtn;
 }

@@ -37,6 +37,15 @@ private:
 
     int firstAttackPoint, secondAttackPoint;
     void randAttackArea();
+    void setConsoleCursorVisible(bool visible)
+    {
+        HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+        ShowCursor(visible);
+        CONSOLE_CURSOR_INFO cursorInfo{};
+        GetConsoleCursorInfo(handle, &cursorInfo);
+        cursorInfo.bVisible = visible ? TRUE : FALSE;
+        SetConsoleCursorInfo(handle, &cursorInfo);
+    }
     int getBarLength() { return length; };
     char getBlankSpots() { return blankSpots; };
     char getCursor() { return cursor; };

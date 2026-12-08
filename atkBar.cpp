@@ -3,13 +3,8 @@
 // oc
 bool AtkBar::initAttkBar()
 {
-    // to hide cursor
-    ShowCursor(false);
+    setConsoleCursorVisible(false);
     HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
-    CONSOLE_CURSOR_INFO cursorInfo{};
-    GetConsoleCursorInfo(handle, &cursorInfo);
-    cursorInfo.bVisible = FALSE;
-    SetConsoleCursorInfo(handle, &cursorInfo);
     // setting start and end brackets
 
     createBar(handle);
@@ -55,6 +50,7 @@ bool AtkBar::initAttkBar()
                         }
                         gotoXY(0, 0);
                         rtn = true;
+                        setConsoleCursorVisible(true);
                         return rtn;
                     }
                     else
@@ -64,6 +60,7 @@ bool AtkBar::initAttkBar()
                         system("pause");
                         system("cls");
                         rtn = false;
+                        setConsoleCursorVisible(true);
                         return rtn;
                     }
                 }
@@ -105,6 +102,7 @@ bool AtkBar::initAttkBar()
                         }
                         gotoXY(0, 0);
                         rtn = true;
+                        setConsoleCursorVisible(true);
                         return rtn;
                     }
                     else
@@ -114,6 +112,7 @@ bool AtkBar::initAttkBar()
                         system("pause");
                         system("cls");
                         rtn = false;
+                        setConsoleCursorVisible(true);
                         return rtn;
                     }
                 }
@@ -125,6 +124,8 @@ bool AtkBar::initAttkBar()
     }
     gotoXY(0, 0);
     rtn = true;
+    setConsoleCursorVisible(true);
+
     return rtn;
 }
 

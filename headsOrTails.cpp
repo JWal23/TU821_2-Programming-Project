@@ -5,6 +5,11 @@ string HeadsOrTails::flipAnimate()
 {
     HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
     COORD pos;
+    ShowCursor(false);
+    CONSOLE_CURSOR_INFO cursorInfo{};
+    GetConsoleCursorInfo(handle, &cursorInfo);
+    cursorInfo.bVisible = FALSE;
+    SetConsoleCursorInfo(handle, &cursorInfo);
     // gamble(handle, pos);
     gnrtHRT();
     hideCurs();
@@ -86,6 +91,7 @@ string HeadsOrTails::flipAnimate()
     showCurs();
     // int stop; // testing purposes
     // std::cin >> stop;//just for testing
+
     return result;
 }
 
@@ -94,6 +100,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
 // has one, bar the first scene, but there is no way to not have a gun here
 // so wont bother changing/
 {
+    hideCurs();
     Narrative nar;
     GunsNArmour *gun = inventory.getEquippedItem(0);
     GunsNArmour *armour = inventory.getEquippedItem(1);
@@ -219,7 +226,6 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
             inventory.setEquippedItem(1, nullptr); // removing armour
             inventory.changeACtr(-1);
             rtn = false;
-
         }
     }
     nar.cont_clr();
@@ -248,6 +254,11 @@ void HeadsOrTails::hideCurs()
 void HeadsOrTails::showCurs()
 {
     ShowCursor(true);
+    HANDLE handle = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_CURSOR_INFO cursorInfo{};
+    GetConsoleCursorInfo(handle, &cursorInfo);
+    cursorInfo.bVisible = TRUE;
+    SetConsoleCursorInfo(handle, &cursorInfo);
 }
 
 HeadsOrTails::HeadsOrTails()
