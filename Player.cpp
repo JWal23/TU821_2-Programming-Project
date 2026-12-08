@@ -218,8 +218,8 @@ ostream &operator<<(ostream &os, GunsNArmour &g)
     if (g.getTier() == ItemTier::Gun)
     {
         nar.typingText(" - Ammo: ", 1);
-        os << g.ammo;
-        if (g.ammo == 1)
+        os << g.getAmmo();
+        if (g.getAmmo() == 1)
             nar.typingText(" round; damage: ", 1);
         else
             nar.typingText(" rounds; damage: ", 1);

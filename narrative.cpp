@@ -500,10 +500,10 @@ void Narrative::churchDialogue(Inventory &inv, Player &player)
                     else
                     {
                         typingText("Merchant: Can't win 'em all, eh!\n", 1);
-                        if (inv.items[1] != nullptr)
+                        if (inv.getEquippedItem(1) != nullptr)
                         {
                             typingText("Enjoy the ", 1);
-                            typingText(inv.items[0]->getName(), 1);
+                            typingText(inv.getEquippedItem(0)->getName(), 1);
                         }
                     }
                     break;

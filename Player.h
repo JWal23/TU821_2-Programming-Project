@@ -11,7 +11,6 @@ using namespace std;
 const int MAXGARRAY = 16; // number can change idk how many guns we will need.
 
 class Inventory;
-class Narrative;
 
 class Player
 {
@@ -64,8 +63,9 @@ public:
     int getBonusHp() { return bonusHp; }
     string getName() { return gunName; }
     ItemTier getTier() { return tier; }
-    friend ostream &operator<<(ostream &, GunsNArmour &);
 };
+
+ostream &operator<<(ostream &, GunsNArmour &);
 
 class Inventory
 {
@@ -75,7 +75,6 @@ private:
     GunsNArmour *items[2];
     int gCtr = -1;
     int aCtr = -1;
-    friend class Narrative;
 
 public:
     Inventory();
