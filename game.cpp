@@ -107,7 +107,7 @@ void Game::Draw()
             Place place;
             if (plr.loadCharacter(inventory, place))
             {
-                switch (place.placeCtr)
+                switch (place.getPlaceCtr())
                 {
                 case 1:
                     bar(inventory, plr);
@@ -177,7 +177,7 @@ void Game::Draw()
 void Game::home(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(0);
-    currentPlace.placeCtr = 0;
+    currentPlace.setPlaceCtr(0);
     currentPlace.displayPlace(); // displays place
     // story.homeDialogue(); //  calls places story
 
@@ -198,7 +198,7 @@ void Game::home(Inventory &inv, Player &player)
 void Game::bar(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(1);
-    currentPlace.placeCtr = 1;
+    currentPlace.setPlaceCtr(1);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();    // displays place
     story.barDialogue(inv, player); // calls places story
@@ -207,7 +207,7 @@ void Game::bar(Inventory &inv, Player &player)
 void Game::shticks(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(2);
-    currentPlace.placeCtr = 2;
+    currentPlace.setPlaceCtr(2);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
     story.shticksDialogue(inv, player);
@@ -217,7 +217,7 @@ void Game::church(Inventory &inv, Player &player)
 {
     // CHURCH
     Place currentPlace = manager.getPlace(3);
-    currentPlace.placeCtr = 3;
+    currentPlace.setPlaceCtr(3);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
     story.churchDialogue(inv, player);
@@ -226,7 +226,7 @@ void Game::church(Inventory &inv, Player &player)
 void Game::cave(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(4);
-    currentPlace.placeCtr = 4;
+    currentPlace.setPlaceCtr(4);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
     story.caveDialogue(inv, player);
