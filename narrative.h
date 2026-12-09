@@ -23,7 +23,6 @@ private:
 
     //shtick functions
     void reasonForVisit(Inventory &inv);
-    void shootoutGame(Inventory &inv);
 
     // church functions
     void unlockTheVault(Inventory &inv, Player &player);

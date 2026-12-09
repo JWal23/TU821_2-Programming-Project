@@ -7,7 +7,7 @@ Inventory::Inventory()
 {
     // guns
     allGunsNArmour[0] = new GunsNArmour("Tin of Beans", ItemTier::Gun, 1, 1, 0); // name, gun or armour, damage, ammo, extrahp.
-    allGunsNArmour[1] = new GunsNArmour("Pocket Derringer", ItemTier::Gun, 2, 5, 0);
+    allGunsNArmour[1] = new GunsNArmour("Pocket Derringer", ItemTier::Gun, 3, 3, 0);
     allGunsNArmour[2] = new GunsNArmour("Revolver", ItemTier::Gun, 2, 6, 0);
     allGunsNArmour[3] = new GunsNArmour("Double-Barrel Shotgun", ItemTier::Gun, 5, 2, 0);
     allGunsNArmour[4] = new GunsNArmour("Lever-Action Rifle", ItemTier::Gun, 7, 1, 0);
@@ -26,8 +26,8 @@ Inventory::Inventory()
     allGunsNArmour[14] = new GunsNArmour("Frontier Peacemaker", ItemTier::Gun, 3, 5, 0);
     allGunsNArmour[15] = new GunsNArmour("Cattleman's Carbine", ItemTier::Gun, 5, 4, 0);
 
-    items[0] = nullptr; // for guns
-    items[1] = nullptr; // for armour
+    setEquippedItem(0, nullptr); // for guns
+    setEquippedItem(1, nullptr); // for armour
 }
 
 Inventory::~Inventory()
@@ -41,7 +41,7 @@ Inventory::~Inventory()
 void Inventory::take(int gunTake, int gOrA)
 {
     cout << "Added to inventory: " << *allGunsNArmour[gunTake];
-    items[gOrA] = allGunsNArmour[gunTake];
+    setEquippedItem(gOrA, allGunsNArmour[gunTake]);
     if (gOrA == 0)
         changeGCtr(gunTake);
     else
@@ -120,21 +120,21 @@ bool Player::loadCharacter(Inventory &inventory, Place &place)
         }
         else
         {
-            place.placeCtr = savedLoc;
+            place.setPlaceCtr(savedLoc);
 
-            inventory.items[0] = nullptr;
-            inventory.items[1] = nullptr;
-            inventory.gCtr = -1;
-            inventory.aCtr = -1;
+            inventory.setEquippedItem(0, nullptr);
+            inventory.setEquippedItem(1, nullptr);
+            inventory.changeGCtr(-1);
+            inventory.changeACtr(-1);
 
             if (savedLoc != 0) // Home starts with no equipment
             {
-                inventory.gCtr = savedGun;
+                inventory.changeGCtr(savedGun);
                 inventory.take(savedGun, 0);
 
                 if (savedArmour != -1)
                 {
-                    inventory.aCtr = savedArmour;
+                    inventory.changeACtr(savedArmour);
                     inventory.take(savedArmour, 1);
                 }
             }
@@ -156,16 +156,16 @@ bool Player::loadCharacter(Inventory &inventory, Place &place)
 
 void Player::saveState(Inventory &inventory, Place &place) // make bool
 {
-    GunsNArmour *gun = inventory.items[0];
-    if (gun == nullptr || inventory.gCtr < 0 || inventory.gCtr >= MAXGARRAY || inventory.getItem(inventory.gCtr) != gun || gun->getTier() != ItemTier::Gun)
+    GunsNArmour *gun = inventory.getEquippedItem(0);
+    if (gun == nullptr || inventory.getGCtr() < 0 || inventory.getGCtr() >= MAXGARRAY || inventory.getItem(inventory.getGCtr()) != gun || gun->getTier() != ItemTier::Gun)
     {
         cerr << "Cannot save: the inventory has no valid gun." << endl;
         return;
     }
 
-    GunsNArmour *armour = inventory.items[1];
+    GunsNArmour *armour = inventory.getEquippedItem(1);
     if (armour != nullptr &&
-        (inventory.aCtr < 0 || inventory.aCtr >= MAXGARRAY || inventory.getItem(inventory.aCtr) != armour || armour->getTier() != ItemTier::Armour))
+        (inventory.getACtr() < 0 || inventory.getACtr() >= MAXGARRAY || inventory.getItem(inventory.getACtr()) != armour || armour->getTier() != ItemTier::Armour))
     {
         cerr << "Cannot save: the armour in the inventory is invalid." << endl;
         return;
@@ -194,12 +194,12 @@ void Player::saveState(Inventory &inventory, Place &place) // make bool
     nar.typingText(place.getPlacename(), 1);
     writeTo << getUser() << endl;
     writeTo << password << endl;
-    writeTo << place.placeCtr << endl;
-    writeTo << inventory.gCtr << endl;
+    writeTo << place.getPlaceCtr() << endl;
+    writeTo << inventory.getGCtr() << endl;
     cout << '\n';
     if (armour != nullptr)
     {
-        writeTo << inventory.aCtr << endl;
+        writeTo << inventory.getACtr() << endl;
     }
     else
     {
@@ -218,8 +218,8 @@ ostream &operator<<(ostream &os, GunsNArmour &g)
     if (g.getTier() == ItemTier::Gun)
     {
         nar.typingText(" - Ammo: ", 1);
-        os << g.ammo;
-        if (g.ammo == 1)
+        os << g.getAmmo();
+        if (g.getAmmo() == 1)
             nar.typingText(" round; damage: ", 1);
         else
             nar.typingText(" rounds; damage: ", 1);

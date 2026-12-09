@@ -63,23 +63,28 @@ public:
     int getBonusHp() { return bonusHp; }
     string getName() { return gunName; }
     ItemTier getTier() { return tier; }
-    friend ostream &operator<<(ostream &, GunsNArmour &);
 };
+
+ostream &operator<<(ostream &, GunsNArmour &);
 
 class Inventory
 {
 private:
     GunsNArmour *allGunsNArmour[MAXGARRAY];
     int counter;
+    GunsNArmour *items[2];
+    int gCtr = -1;
+    int aCtr = -1;
 
 public:
     Inventory();
     ~Inventory();
     void take(int gunTake, int gOrA);
-    GunsNArmour *items[2];
     GunsNArmour *getItem(int index);
-    int gCtr = -1;
-    int aCtr = -1;
+    GunsNArmour *getEquippedItem(int index) { return items[index]; }
+    void setEquippedItem(int index, GunsNArmour *item) { items[index] = item; }
+    int getGCtr() { return gCtr; }
+    int getACtr() { return aCtr; }
     void changeGCtr(int x) { gCtr = x; }
     void changeACtr(int x) { aCtr = x; }
 };

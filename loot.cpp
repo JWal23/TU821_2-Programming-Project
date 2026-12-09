@@ -19,7 +19,7 @@ Loot::Loot()
 bool Loot::check_inventory_empty(short x, Inventory &inv)
 {
 
-    if (inv.items[x] == NULL)
+    if (inv.getEquippedItem(x) == NULL)
         return true;
 
     return false;
@@ -47,16 +47,16 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
 
     Narrative nar;
 
-    nar.typingText("Choose an item:\n", 1);
+    char choice;
+    do
+    {
+        nar.typingText("Choose an item:\n", 1);
     nar.typingText("1. ", 1);
     cout << *inv.getItem(x);
 
     nar.typingText("2. ", 1);
     cout << *inv.getItem(y);
 
-    char choice;
-    do
-    {
         switch (choice = _getch())
         {
         case '1': // taking option x
@@ -71,7 +71,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
             else
             {
                 nar.typingText("\nYou already have:\n", 1);
-                cout << *inv.items[g];
+                cout << *inv.getEquippedItem(g);
                 nar.typingText("Would you like to swap it for:\n", 1);
                 cout << *inv.getItem(x);
                 std::cout << "1) Yes\n2) No";
@@ -92,7 +92,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                         break;
                     case '2':
                         nar.typingText("\nKeeping your ", 1);
-                        nar.typingText(inv.items[g]->getName(), 1);
+                        nar.typingText(inv.getEquippedItem(g)->getName(), 1);
                         nar.typingText(".\n", 1);
                         break;
                     default:
@@ -117,10 +117,10 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
             else
             {
                 nar.typingText("You already have:\n", 1);
-                cout << *inv.items[h];
+                cout << *inv.getEquippedItem(h);
                 nar.typingText("Would you like to swap it for:\n", 1);
                 cout << *inv.getItem(y);
-                std::cout << "1) Yes\n2) No";
+                std::cout << "1) Yes\n2) No\n";
                 int pick;
                 do
                 {
@@ -139,7 +139,7 @@ void Loot::chest_menu(short x, short y, Inventory &inv)
                         break;
                     case '2':
                         nar.typingText("\nKeeping your ", 1);
-                        nar.typingText(inv.items[h]->getName(), 1);
+                        nar.typingText(inv.getEquippedItem(h)->getName(), 1);
                         nar.typingText(".\n", 1);
                         break;
                     default:
