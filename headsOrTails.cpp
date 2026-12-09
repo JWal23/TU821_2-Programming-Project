@@ -95,8 +95,8 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
 // so wont bother changing/
 {
     Narrative nar;
-    GunsNArmour *gun = inventory.items[0];
-    GunsNArmour *armour = inventory.items[1];
+    GunsNArmour *gun = inventory.getEquippedItem(0);
+    GunsNArmour *armour = inventory.getEquippedItem(1);
     GunsNArmour *winnings;
     GunsNArmour *losersComp;
     GunsNArmour *wager;
@@ -216,7 +216,7 @@ bool HeadsOrTails::gamble(int aNum, int gNum, Inventory &inventory, Player &play
             nar.typingText("You lost your ", 1);
             nar.typingText(wager->getName(), 1);
             nar.typingText(".\n", 1);
-            inventory.items[1] = nullptr; // removing armour
+            inventory.setEquippedItem(1, nullptr); // removing armour
             inventory.changeACtr(-1);
             rtn = false;
 

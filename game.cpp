@@ -6,6 +6,8 @@
 #include "Player.h"
 #include "Enemy.h"
 #include "headsOrTails.h"
+#include "CowboyAni.h"
+
 using namespace std;
 // if you wanna look at the headers for each section
 // look at the name of the .cpp, and find its corresponding .h file,
@@ -82,7 +84,12 @@ void Game::Draw()
 
     if (currentState == MENU) // DK
     {
-        cout << "****HOUNTY BUNTER****\n\n";
+        Narrative nar;
+        Cowboy cow;
+        // cout << "****HOUNTY BUNTER****\n\n";
+        cow.dispCowboy();
+        cow.playAnimation();
+        nar.cont_clr();
         cout << "****MAIN MENU****" << endl;
         cout << "(1) Play\n"
              << "(2) Instructions\n"
@@ -107,7 +114,7 @@ void Game::Draw()
             Place place;
             if (plr.loadCharacter(inventory, place))
             {
-                switch (place.placeCtr)
+                switch (place.getPlaceCtr())
                 {
                 case 1:
                     bar(inventory, plr);
@@ -177,7 +184,7 @@ void Game::Draw()
 void Game::home(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(0);
-    currentPlace.placeCtr = 0;
+    currentPlace.setPlaceCtr(0);
     currentPlace.displayPlace(); // displays place
     // story.homeDialogue(); //  calls places story
 
@@ -198,7 +205,7 @@ void Game::home(Inventory &inv, Player &player)
 void Game::bar(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(1);
-    currentPlace.placeCtr = 1;
+    currentPlace.setPlaceCtr(1);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();    // displays place
     story.barDialogue(inv, player); // calls places story
@@ -207,7 +214,7 @@ void Game::bar(Inventory &inv, Player &player)
 void Game::shticks(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(2);
-    currentPlace.placeCtr = 2;
+    currentPlace.setPlaceCtr(2);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
     story.shticksDialogue(inv, player);
@@ -217,7 +224,7 @@ void Game::church(Inventory &inv, Player &player)
 {
     // CHURCH
     Place currentPlace = manager.getPlace(3);
-    currentPlace.placeCtr = 3;
+    currentPlace.setPlaceCtr(3);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
     story.churchDialogue(inv, player);
@@ -226,7 +233,7 @@ void Game::church(Inventory &inv, Player &player)
 void Game::cave(Inventory &inv, Player &player)
 {
     Place currentPlace = manager.getPlace(4);
-    currentPlace.placeCtr = 4;
+    currentPlace.setPlaceCtr(4);
     player.saveState(inv, currentPlace);
     currentPlace.displayPlace();
     story.caveDialogue(inv, player);
@@ -239,18 +246,17 @@ void Game::devSkip(Player& player, Inventory& inv)
     Loot lt;
 
     // calling chest menu with revolver & shotgun
-    lt.chest_menu(2, 3, inv); //revolver, double-barrel shotgun
+    lt.chest_menu(2, 3, inv); // revolver, double-barrel shotgun
     system("pause");
     system("cls");
-    lt.chest_menu(10, 11, inv); //leather jacket, cowboy boots
+    lt.chest_menu(10, 11, inv); // leather jacket, cowboy boots
     system("pause");
     system("cls");
     // creating enemy paul with 3hp
     // Enemy nme(20, "Paul", 2, inventory, player);
     // player.saveState(inventory);
-    //HeadsOrTails play;
-    //play.gamble(inv, player); // check with oisin whats needed here
-
+    // HeadsOrTails play;
+    // play.gamble(inv, player); // check with oisin whats needed here
 }
 
 Game::Game()

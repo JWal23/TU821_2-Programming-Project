@@ -26,8 +26,8 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     std::cout << getBaddyHp();
     nar.typingText(" HP.\n", 1);
 
-    GunsNArmour *weapon = inventory.items[0];
-    GunsNArmour *armour = inventory.items[1];
+    GunsNArmour *weapon = inventory.getEquippedItem(0);
+    GunsNArmour *armour = inventory.getEquippedItem(1);
     if (armour == nullptr)
         player.setXtraHp(0);
     else
@@ -150,6 +150,7 @@ int Enemy::turnBasedCombat(Inventory &inventory, Player &player)
     }
 
     // give good loot option
+    player.setHp(5);
     nar.typingText("Congratulations, you defeated ", 5);
     std::cout << getBaddyName() << "!" << std::endl;
     return 0;
@@ -186,7 +187,7 @@ void Enemy::baddysGo(int dif, Inventory &inventory, Player &player, GunsNArmour 
                 nar.typingText("Your ", 1);
                 nar.typingText(armour->getName(), 1);
                 nar.typingText(" broke!\n", 1);
-                inventory.items[1] = nullptr;
+                inventory.setEquippedItem(1, nullptr);
                 inventory.changeACtr(-1);
             }
             damageToDeal -= absorbedDmg;

@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 buttface
 balls
 3
 2
 10
+=======
+Doill
+Smells
+>>>>>>> f5b4af11d172c89f7b1accfc542f5881740cc860
